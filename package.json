@@ -5,7 +5,11 @@
   "scripts": {
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
-    "compare-decks": "node scripts/compare-decks.js"
+    "compare-decks": "node scripts/compare-decks.js",
+    "lint": "npm --prefix ../../../not-the-news run lint",
+    "typecheck": "npm --prefix ../../../not-the-news run typecheck",
+    "format": "npm --prefix ../../../not-the-news run format:check",
+    "test": "cd ../../../not-the-news/worker && timeout 120s npx vitest run test/feedIdentity.spec.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
