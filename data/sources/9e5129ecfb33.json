@@ -4,8 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 451,
-  "lastFetchedAt": "2026-12-06T03:48:39.934Z",
-  "lastError": "HTTP 403",
+  "failures": 452,
+  "lastFetchedAt": "2026-12-06T12:02:57.458Z",
+  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
   "brokenSince": "2026-08-31T16:40:16.088Z"
 }
