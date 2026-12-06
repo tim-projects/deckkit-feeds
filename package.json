@@ -5,7 +5,11 @@
   "scripts": {
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
-    "compare-decks": "node scripts/compare-decks.js"
+    "compare-decks": "node scripts/compare-decks.js",
+    "test": "node --test test/*.test.js",
+    "lint": "npx oxlint lib/sourceAliasCleanup.js lib/sourceAliasMigration.js lib/sourceAliases.js lib/sourceMetadata.js lib/ingestors/RSSIngestor.js scripts/cleanup-source-aliases.js scripts/ingest-rss.js scripts/migrate-source-alias.js scripts/publish-source-aliases.js test/*.test.js",
+    "typecheck": "node --check lib/sourceAliasCleanup.js && node --check lib/sourceAliasMigration.js && node --check lib/sourceAliases.js && node --check lib/sourceMetadata.js && node --check lib/ingestors/RSSIngestor.js && node --check scripts/cleanup-source-aliases.js && node --check scripts/ingest-rss.js && node --check scripts/migrate-source-alias.js && node --check scripts/publish-source-aliases.js",
+    "format": "npx prettier --check lib/sourceAliasCleanup.js lib/sourceAliasMigration.js lib/sourceAliases.js lib/sourceMetadata.js lib/ingestors/RSSIngestor.js scripts/cleanup-source-aliases.js scripts/ingest-rss.js scripts/migrate-source-alias.js scripts/publish-source-aliases.js test/*.test.js .github/workflows/cleanup-source-aliases.yml docs/source-alias-rollout.md data/source-aliases.json"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
