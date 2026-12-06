@@ -52,7 +52,7 @@ function parseArgs() {
     return opts;
 }
 
-async function pruneStaleItems(s3, sourceHash, currentItemHashes) {
+async function pruneStaleItems(s3, sourceHash, currentItemHashes, dryRun = DRY_RUN) {
     console.log(`  -> Pruning stale items for ${sourceHash}...`);
     const currentKeys = new Set(currentItemHashes.map(h => `items/${sourceHash}/${h}.json`));
     let continuationToken;
@@ -64,10 +64,10 @@ async function pruneStaleItems(s3, sourceHash, currentItemHashes) {
         if (resp.Contents) {
             for (const obj of resp.Contents) {
                 if (!currentKeys.has(obj.Key)) {
-                    if (!DRY_RUN) {
+                    if (!dryRun) {
                         await s3.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: obj.Key }));
                     }
-                    console.log(`    ${DRY_RUN ? '[DRY RUN] Would delete' : 'Deleted'} ${obj.Key}`);
+                    console.log(`    ${dryRun ? '[DRY RUN] Would delete' : 'Deleted'} ${obj.Key}`);
                     deleted++;
                 }
             }
@@ -160,13 +160,6 @@ async function main() {
     console.log(`  -> Updated etag: ${result.etag || '(none)'}`);
     console.log(`  -> Updated lastModified: ${result.lastModified || '(none)'}`);
 
-    if (result.manifest) {
-        if (opts.prune) {
-            const itemHashes = result.manifest.map(m => m.h);
-            await pruneStaleItems(s3, opts.sourceHash, itemHashes);
-        }
-    }
-
     const updates = {
         etag: result.etag || '',
         lastModified: result.lastModified || '',
@@ -182,4 +175,8 @@ async function main() {
     console.log('Done!');
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) {
+    main().catch(e => { console.error(e); process.exit(1); });
+}
+
+module.exports = { pruneStaleItems };
