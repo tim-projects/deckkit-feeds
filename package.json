@@ -7,7 +7,7 @@
     "ingest": "node scripts/ingest-rss.js",
     "compare-decks": "node scripts/compare-decks.js",
     "lint": "oxlint lib/guidStateMigration.js scripts/migrate-guid-state.js scripts/prune-feed-items.js scripts/reprocess-feed.js test/guid-state-migration.test.js test/source-alias-publication.test.js test/helpers/firestore-emulator.js",
-    "typecheck": "node --check lib/guidStateMigration.js && node --check && node --check scripts/migrate-guid-state.js && node --check scripts/prune-feed-items.js && node --check scripts/reprocess-feed.js && node --check test/guid-state-migration.test.js && node --check test/source-alias-publication.test.js && node --check test/helpers/firestore-emulator.js",
+    "typecheck": "node --check lib/guidStateMigration.js && node --check scripts/migrate-guid-state.js && node --check scripts/prune-feed-items.js && node --check scripts/reprocess-feed.js && node --check test/guid-state-migration.test.js && node --check test/source-alias-publication.test.js && node --check test/helpers/firestore-emulator.js",
     "format": "prettier --check lib/guidStateMigration.js scripts/migrate-guid-state.js scripts/prune-feed-items.js scripts/reprocess-feed.js test/guid-state-migration.test.js test/source-alias-publication.test.js test/helpers/firestore-emulator.js .github/workflows/reprocess-feed.yml",
     "test": "node --test test/guid-state-migration.test.js test/source-alias-publication.test.js",
     "migrate-guid-state": "node scripts/migrate-guid-state.js"
