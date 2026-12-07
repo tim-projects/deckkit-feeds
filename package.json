@@ -5,7 +5,11 @@
   "scripts": {
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
-    "compare-decks": "node scripts/compare-decks.js"
+    "compare-decks": "node scripts/compare-decks.js",
+    "lint": "cd /home/vscode/git/tasks-ai/.task-worktrees/deckkit-151-user-tests && ruff check tests/test_repository_check_commands_user.py tasks_ai/validator.py",
+    "typecheck": "cd /home/vscode/git/tasks-ai/.task-worktrees/deckkit-151-user-tests && pyright tests/test_repository_check_commands_user.py tasks_ai/validator.py",
+    "format": "cd /home/vscode/git/tasks-ai/.task-worktrees/deckkit-151-user-tests && ruff format --check tests/test_repository_check_commands_user.py tasks_ai/validator.py",
+    "test": "cd /home/vscode/git/tasks-ai/.task-worktrees/deckkit-151-user-tests && python3 -m pytest -q tests/test_repository_check_commands_user.py tests/test_repository_check_commands.py"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
