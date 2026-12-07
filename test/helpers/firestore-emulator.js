@@ -16,6 +16,47 @@ function freePort() {
     });
 }
 
+function firestoreEmulatorCommand(port, configPath) {
+    const cacheDirectory = path.join(
+        os.homedir(),
+        ".cache",
+        "firebase",
+        "emulators",
+    );
+    const jars = fs
+        .readdirSync(cacheDirectory)
+        .filter((file) => file.startsWith("cloud-firestore-emulator-"))
+        .sort()
+        .reverse();
+    if (jars.length === 0) {
+        return {
+            command: "firebase",
+            args: [
+                "emulators:start",
+                "--only",
+                "firestore",
+                "--project",
+                "demo-deckkit",
+                "--config",
+                configPath,
+            ],
+        };
+    }
+    return {
+        command: "java",
+        args: [
+            "-jar",
+            path.join(cacheDirectory, jars[0]),
+            "--host",
+            "127.0.0.1",
+            "--port",
+            String(port),
+            "--project_id",
+            "demo-deckkit",
+        ],
+    };
+}
+
 async function startFirestoreEmulator() {
     const port = await freePort();
     const directory = fs.mkdtempSync(
@@ -32,19 +73,11 @@ async function startFirestoreEmulator() {
         }),
     );
 
-    const child = spawn(
-        "firebase",
-        [
-            "emulators:start",
-            "--only",
-            "firestore",
-            "--project",
-            "demo-deckkit",
-            "--config",
-            configPath,
-        ],
-        { detached: true, stdio: ["ignore", "pipe", "pipe"] },
-    );
+    const command = firestoreEmulatorCommand(port, configPath);
+    const child = spawn(command.command, command.args, {
+        detached: true,
+        stdio: ["ignore", "pipe", "pipe"],
+    });
     let output = "";
     let exited = false;
     const ready = new Promise((resolve, reject) => {
