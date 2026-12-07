@@ -1,0 +1,34 @@
+const { S3Client } = require("@aws-sdk/client-s3");
+const { publishSourceAliases } = require("../lib/sourceAliases");
+
+const ACCOUNT_ID = process.env.R2_ACCOUNT_ID;
+const ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID;
+const SECRET_ACCESS_KEY = process.env.R2_SECRET_ACCESS_KEY;
+const BUCKET_NAME = process.env.R2_BUCKET || "deckkit-feeds";
+
+if (!ACCOUNT_ID || !ACCESS_KEY_ID || !SECRET_ACCESS_KEY) {
+  console.error(
+    "R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, and R2_SECRET_ACCESS_KEY are required",
+  );
+  process.exit(1);
+}
+
+const s3 = new S3Client({
+  region: "auto",
+  endpoint: `https://${ACCOUNT_ID}.r2.cloudflarestorage.com`,
+  credentials: {
+    accessKeyId: ACCESS_KEY_ID,
+    secretAccessKey: SECRET_ACCESS_KEY,
+  },
+});
+
+publishSourceAliases(s3, { bucket: BUCKET_NAME })
+  .then((aliases) => {
+    console.log(
+      `Published and validated ${Object.keys(aliases.aliases).length} source alias(es)`,
+    );
+  })
+  .catch((error) => {
+    console.error(error.stack || error.message);
+    process.exit(1);
+  });
