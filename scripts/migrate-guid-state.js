@@ -14,7 +14,7 @@ const {
     migrateGuidArray,
 } = require("../lib/guidStateMigration");
 
-const MIGRATION_VERSION = 1;
+const MIGRATION_VERSION = 2;
 const DEFAULT_PAGE_SIZE = 100;
 const DEFAULT_RECORD_PAGE_SIZE = 450;
 const DEFAULT_BATCH_SIZE = 450;
@@ -29,6 +29,13 @@ function chunks(values, size) {
 
 function sameValue(left, right) {
     return JSON.stringify(left) === JSON.stringify(right);
+}
+
+function aliasesHash(aliases) {
+    return crypto
+        .createHash("sha256")
+        .update(JSON.stringify(aliases))
+        .digest("hex");
 }
 
 async function listCollectionPages(collectionRef, pageSize) {
@@ -86,7 +93,8 @@ async function planUser(db, uid, options, summary) {
     if (
         !options.force &&
         marker.exists &&
-        marker.get("version") === MIGRATION_VERSION
+        marker.get("version") === MIGRATION_VERSION &&
+        marker.get("aliasesHash") === options.aliasesHash
     ) {
         summary.usersSkippedByMarker += 1;
         return null;
@@ -254,6 +262,7 @@ async function runMigration(db, options = {}) {
 
     const resolved = {
         aliases: options.aliases || {},
+        aliasesHash: aliasesHash(options.aliases || {}),
         dryRun: options.dryRun === true,
         force: options.force === true,
         allowUnknownEncodings: options.allowUnknownEncodings === true,
@@ -291,6 +300,7 @@ async function runMigration(db, options = {}) {
             await db.doc(`users/${user.id}/data/guidStateMigration`).set(
                 {
                     version: MIGRATION_VERSION,
+                    aliasesHash: resolved.aliasesHash,
                     completedAt: new Date().toISOString(),
                 },
                 { merge: true },
