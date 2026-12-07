@@ -46,13 +46,14 @@ async function startFirestoreEmulator() {
         { detached: true, stdio: ["ignore", "pipe", "pipe"] },
     );
     let output = "";
+    let exited = false;
     const ready = new Promise((resolve, reject) => {
         const timeout = setTimeout(
             () =>
                 reject(
                     new Error(`Firestore emulator did not start:\n${output}`),
                 ),
-            90000,
+            180000,
         );
         const onData = (chunk) => {
             output += chunk.toString();
@@ -60,6 +61,7 @@ async function startFirestoreEmulator() {
         child.stdout.on("data", onData);
         child.stderr.on("data", onData);
         child.on("exit", (code) => {
+            exited = true;
             clearTimeout(timeout);
             reject(
                 new Error(`Firestore emulator exited with ${code}:\n${output}`),
@@ -92,7 +94,9 @@ async function startFirestoreEmulator() {
             } catch {
                 // The emulator process group already exited.
             }
-            await new Promise((resolve) => child.once("exit", resolve));
+            if (!exited) {
+                await new Promise((resolve) => child.once("exit", resolve));
+            }
             fs.rmSync(directory, { recursive: true, force: true });
             delete process.env.FIRESTORE_EMULATOR_HOST;
             delete process.env.GCLOUD_PROJECT;
