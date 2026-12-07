@@ -4,21 +4,21 @@ on:
   workflow_dispatch:
     inputs:
       source_hash:
-        description: 'Source hash (e.g. 1f80e858dc2f)'
+        description: "Source hash (e.g. 1f80e858dc2f)"
         required: false
-        default: ''
+        default: ""
       feed_url:
-        description: 'Feed URL (alternative to source_hash)'
+        description: "Feed URL (alternative to source_hash)"
         required: false
-        default: ''
+        default: ""
       prune:
-        description: 'Delete stale items for this feed'
+        description: "Delete stale items for this feed"
         required: false
-        default: 'false'
+        default: "false"
       dry_run:
-        description: 'Dry run (no R2 writes)'
+        description: "Dry run (no R2 writes)"
         required: false
-        default: 'false'
+        default: "false"
 
 permissions:
   contents: write
@@ -42,7 +42,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
 
       - name: Install Dependencies
         run: npm install
