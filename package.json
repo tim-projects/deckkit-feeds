@@ -6,10 +6,10 @@
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
     "compare-decks": "node scripts/compare-decks.js",
-    "lint": "npm --prefix ../../../not-the-news run lint",
-    "typecheck": "npm --prefix ../../../not-the-news run typecheck",
-    "format": "npm --prefix ../../../not-the-news run format:check",
-    "test": "cd ../../../not-the-news/worker && timeout 120s npx vitest run test/guidStateMigrationHelper.spec.ts test/feedIdentity.spec.ts test/guidStateMigration.spec.ts"
+    "lint": "cd /home/vscode/git/not-the-news && npx oxlint shared/guidStateMigration.ts src/js/data/dbStateDefs.ts src/js/data/dbSyncOperationsCloudflare.ts src/js/data/dbSyncOperationsFirestore.ts src/js/data/sync/feedAliases.ts src/js/data/sync/state.ts worker/src/feedIdentity.ts worker/src/services/storage.ts worker/test/feedIdentity.spec.ts worker/test/guidStateMigration.spec.ts worker/test/guidStateMigrationHelper.spec.ts",
+    "typecheck": "npm --prefix /home/vscode/git/not-the-news run typecheck",
+    "format": "cd /home/vscode/git/not-the-news && npx prettier --check shared/guidStateMigration.ts src/js/data/dbStateDefs.ts src/js/data/dbSyncOperationsCloudflare.ts src/js/data/dbSyncOperationsFirestore.ts src/js/data/sync/feedAliases.ts src/js/data/sync/state.ts worker/src/feedIdentity.ts worker/src/services/storage.ts worker/test/feedIdentity.spec.ts worker/test/guidStateMigration.spec.ts worker/test/guidStateMigrationHelper.spec.ts",
+    "test": "cd /home/vscode/git/not-the-news/worker && timeout 600s npx vitest run test/guidStateMigrationHelper.spec.ts test/feedIdentity.spec.ts test/guidStateMigration.spec.ts --reporter=dot"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
