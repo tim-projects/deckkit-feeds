@@ -8,9 +8,9 @@
     "compare-decks": "node scripts/compare-decks.js",
     "migrate-guid-state": "node scripts/migrate-guid-state.js",
     "lint": "oxlint lib/guidStateMigration.js scripts/migrate-guid-state.js test",
-    "test": "node --test test/guid-state-migration.test.js",
-    "typecheck": "node --check lib/guidStateMigration.js && node --check scripts/migrate-guid-state.js && node --check test/guid-state-migration.test.js && node --check test/helpers/firestore-emulator.js",
-    "format": "prettier --check --tab-width 4 lib/guidStateMigration.js scripts/migrate-guid-state.js test/guid-state-migration.test.js test/helpers/firestore-emulator.js"
+    "test": "node --test --test-concurrency=1 test/guid-state-migration.test.js test/guid-state-migration-user.test.js",
+    "typecheck": "node --check lib/guidStateMigration.js && node --check scripts/migrate-guid-state.js && node --check test/guid-state-migration.test.js && node --check test/guid-state-migration-user.test.js && node --check test/helpers/firestore-emulator.js",
+    "format": "prettier --check --tab-width 4 lib/guidStateMigration.js scripts/migrate-guid-state.js test/guid-state-migration.test.js test/guid-state-migration-user.test.js test/helpers/firestore-emulator.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
