@@ -288,6 +288,33 @@ test("a repeated live run is a no-op", async () => {
     assert.equal(second.expectedDeletes, 0);
 });
 
+test("a changed alias map reruns migration despite the previous marker", async () => {
+    const uid = "changed-aliases";
+    await seedUser(uid);
+    const sourceId = canonicalTargetId(legacyGuid, "client");
+    const targetId = canonicalTargetId(canonicalGuid, "client");
+    await db.doc(`users/${uid}/read/${sourceId}`).set({
+        guid: legacyGuid,
+        readAt: "2026-01-01T00:00:00.000Z",
+    });
+
+    await runMigration(db, {
+        aliases: { guidAliases: {}, guidHosts: {} },
+        logger: quietLogger,
+    });
+    const second = await runMigration(db, { aliases, logger: quietLogger });
+
+    assert.equal(second.usersSkippedByMarker, 0);
+    assert.ok(second.recordsRequiringMigration > 0);
+    assert.equal(
+        (await db.doc(`users/${uid}/read/${sourceId}`).get()).exists,
+        false,
+    );
+    const target = await db.doc(`users/${uid}/read/${targetId}`).get();
+    assert.equal(target.get("guid"), canonicalGuid);
+    assert.equal(target.get("readAt"), "2026-01-01T00:00:00.000Z");
+});
+
 test("unknown encodings fail explicitly", async () => {
     const uid = "unknown-encoding";
     await seedUser(uid);
