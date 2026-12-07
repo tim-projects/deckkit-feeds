@@ -1,0 +1,46 @@
+name: Cleanup Legacy Feed Alias Shards
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Delete verified legacy shards (leave unset for dry-run)"
+        required: false
+        default: "false"
+      confirm_rollout:
+        description: "Confirm old clients have been rolled out"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Verify and delete legacy alias shards
+        run: |
+          CMD="node scripts/cleanup-source-aliases.js"
+          if [ "${{ inputs.execute }}" = 'true' ]; then
+            if [ "${{ inputs.confirm_rollout }}" != 'true' ]; then
+              echo "Refusing deletion until old-client rollout is confirmed"
+              exit 1
+            fi
+            CMD="$CMD --execute --confirm-rollout"
+          fi
+          eval "$CMD"
