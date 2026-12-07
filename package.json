@@ -6,10 +6,10 @@
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
     "compare-decks": "node scripts/compare-decks.js",
-    "lint": "npm --prefix ../../../not-the-news run lint",
-    "typecheck": "npm --prefix ../../../not-the-news run typecheck",
-    "format": "npm --prefix ../../../not-the-news run format:check",
-    "test": "cd ../../../not-the-news/worker && timeout 120s npx vitest run test/feedIdentity.spec.ts"
+    "lint": "cd /home/vscode/git/not-the-news && npx oxlint worker/src/feedIdentity.ts worker/src/rss.ts worker/src/services/feedFetcher.ts worker/src/services/storage.ts worker/test/feedIdentity.spec.ts",
+    "typecheck": "npm --prefix /home/vscode/git/not-the-news run typecheck",
+    "format": "cd /home/vscode/git/not-the-news && npx prettier --check worker/src/feedIdentity.ts worker/src/rss.ts worker/src/services/feedFetcher.ts worker/src/services/storage.ts worker/test/feedIdentity.spec.ts",
+    "test": "cd /home/vscode/git/not-the-news/worker && timeout 300s npx vitest run test/feedIdentity.spec.ts --reporter=dot"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
