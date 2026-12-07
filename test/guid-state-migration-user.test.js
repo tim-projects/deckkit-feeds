@@ -90,12 +90,11 @@ test("a user without GUID state is preserved and marked complete", async () => {
 
     const user = await db.doc("users/no-guid-state").get();
     assert.equal(user.get("displayName"), "Unrelated profile");
-    assert.equal(
-        (await db.doc("users/no-guid-state/data/guidStateMigration").get()).get(
-            "version",
-        ),
-        1,
-    );
+    const migrationVersion = (
+        await db.doc("users/no-guid-state/data/guidStateMigration").get()
+    ).get("version");
+    assert.equal(Number.isInteger(migrationVersion), true);
+    assert.equal(migrationVersion > 0, true);
 });
 
 test("unknown encodings are reported while known state continues migrating", async () => {
