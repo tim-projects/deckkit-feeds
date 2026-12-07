@@ -51,7 +51,7 @@ jobs:
         run: |
           SOURCE_HASH="$INPUT_SOURCE_HASH"
           if [ -z "$SOURCE_HASH" ] && [ -n "$INPUT_FEED_URL" ]; then
-            SOURCE_HASH=$(node -e 'const { getSourceHash, normalizeUrl } = require("./lib/sourceAliasMap"); console.log(getSourceHash(normalizeUrl(process.argv[1])))' "$INPUT_FEED_URL")
+            SOURCE_HASH=$(node -e 'const { getSourceHash, normalizeFeedUrl } = require("./lib/sourceAliases"); console.log(getSourceHash(normalizeFeedUrl(process.argv[1])))' "$INPUT_FEED_URL")
           fi
           ARGS=()
           if [ -n "$SOURCE_HASH" ]; then
@@ -78,7 +78,7 @@ jobs:
         run: |
           SOURCE_HASH="$INPUT_SOURCE_HASH"
           if [ -z "$SOURCE_HASH" ] && [ -n "$INPUT_FEED_URL" ]; then
-            SOURCE_HASH=$(node -e 'const { getSourceHash, normalizeUrl } = require("./lib/sourceAliasMap"); console.log(getSourceHash(normalizeUrl(process.argv[1])))' "$INPUT_FEED_URL")
+            SOURCE_HASH=$(node -e 'const { getSourceHash, normalizeFeedUrl } = require("./lib/sourceAliases"); console.log(getSourceHash(normalizeFeedUrl(process.argv[1])))' "$INPUT_FEED_URL")
           fi
           node scripts/prune-feed-items.js --source "$SOURCE_HASH"
 

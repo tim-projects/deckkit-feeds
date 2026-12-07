@@ -1,5 +1,5 @@
 const { GetObjectCommand, S3Client } = require("@aws-sdk/client-s3");
-const { getSourceHash, normalizeUrl } = require("../lib/sourceAliasMap");
+const { getSourceHash, normalizeFeedUrl } = require("../lib/sourceAliases");
 const { pruneStaleItems } = require("./reprocess-feed");
 
 const BUCKET_NAME = process.env.R2_BUCKET || "deckkit-feeds";
@@ -17,7 +17,7 @@ function parseArgs() {
       "Usage: node scripts/prune-feed-items.js --source <hash> | --url <url>",
     );
   }
-  if (!sourceHash) sourceHash = getSourceHash(normalizeUrl(url));
+  if (!sourceHash) sourceHash = getSourceHash(normalizeFeedUrl(url));
   return { sourceHash };
 }
 

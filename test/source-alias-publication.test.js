@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { test } = require("node:test");
-const { buildSourceAliasMap } = require("../lib/sourceAliasMap");
+const { buildSourceAliases } = require("../lib/sourceAliases");
 
 test("builds the publishable alias map from source metadata", () => {
   const directory = fs.mkdtempSync(
@@ -28,7 +28,7 @@ test("builds the publishable alias map from source metadata", () => {
       }),
     );
 
-    const aliases = buildSourceAliasMap(directory);
+    const aliases = buildSourceAliases(directory);
 
     assert.equal(Object.keys(aliases.aliases).length, 1);
     assert.equal(Object.keys(aliases.canonicalUrls).length, 1);
