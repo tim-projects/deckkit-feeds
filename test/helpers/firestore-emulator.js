@@ -128,7 +128,9 @@ async function startFirestoreEmulator() {
                 // The emulator process group already exited.
             }
             if (!exited) {
-                await new Promise((resolve) => child.once("exit", resolve));
+                if (!exited) {
+                    await new Promise((resolve) => child.once("exit", resolve));
+                }
             }
             fs.rmSync(directory, { recursive: true, force: true });
             delete process.env.FIRESTORE_EMULATOR_HOST;
