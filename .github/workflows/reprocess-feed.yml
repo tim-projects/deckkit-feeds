@@ -4,21 +4,21 @@ on:
   workflow_dispatch:
     inputs:
       source_hash:
-        description: 'Source hash (e.g. 1f80e858dc2f)'
+        description: "Source hash (e.g. 1f80e858dc2f)"
         required: false
-        default: ''
+        default: ""
       feed_url:
-        description: 'Feed URL (alternative to source_hash)'
+        description: "Feed URL (alternative to source_hash)"
         required: false
-        default: ''
+        default: ""
       prune:
-        description: 'Delete stale items for this feed'
+        description: "Delete stale items for this feed"
         required: false
-        default: 'false'
+        default: "false"
       dry_run:
-        description: 'Dry run (no R2 writes)'
+        description: "Dry run (no R2 writes)"
         required: false
-        default: 'false'
+        default: "false"
 
 permissions:
   contents: write
@@ -30,6 +30,11 @@ jobs:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+      FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+      INPUT_SOURCE_HASH: ${{ inputs.source_hash }}
+      INPUT_FEED_URL: ${{ inputs.feed_url }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -37,34 +42,52 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
 
       - name: Install Dependencies
         run: npm install
 
       - name: Reprocess Feed
         run: |
-          CMD="node scripts/reprocess-feed.js"
-          if [ -n "${{ inputs.source_hash }}" ]; then
-            CMD="$CMD --source ${{ inputs.source_hash }}"
+          SOURCE_HASH="$INPUT_SOURCE_HASH"
+          if [ -z "$SOURCE_HASH" ] && [ -n "$INPUT_FEED_URL" ]; then
+            SOURCE_HASH=$(node -e 'const { getSourceHash, normalizeFeedUrl } = require("./lib/sourceAliases"); console.log(getSourceHash(normalizeFeedUrl(process.argv[1])))' "$INPUT_FEED_URL")
           fi
-          if [ -n "${{ inputs.feed_url }}" ]; then
-            CMD="$CMD --url ${{ inputs.feed_url }}"
+          ARGS=()
+          if [ -n "$SOURCE_HASH" ]; then
+            ARGS+=(--source "$SOURCE_HASH")
           fi
-          if [ "${{ inputs.prune }}" = 'true' ]; then
-            CMD="$CMD --prune"
+          if [ -n "$INPUT_FEED_URL" ]; then
+            ARGS+=(--url "$INPUT_FEED_URL")
           fi
           if [ "${{ inputs.dry_run }}" = 'true' ]; then
-            CMD="$CMD --dry-run"
+            ARGS+=(--dry-run)
           fi
-          eval "$CMD"
+          node scripts/reprocess-feed.js "${ARGS[@]}"
+
+      - name: Publish Source Alias Map
+        if: ${{ inputs.dry_run != 'true' }}
+        run: node scripts/publish-source-aliases.js
+
+      - name: Migrate Remote User State
+        if: ${{ inputs.dry_run != 'true' }}
+        run: npm run migrate-guid-state
+
+      - name: Cleanup Stale Feed Items
+        if: ${{ inputs.prune == 'true' && inputs.dry_run != 'true' }}
+        run: |
+          SOURCE_HASH="$INPUT_SOURCE_HASH"
+          if [ -z "$SOURCE_HASH" ] && [ -n "$INPUT_FEED_URL" ]; then
+            SOURCE_HASH=$(node -e 'const { getSourceHash, normalizeFeedUrl } = require("./lib/sourceAliases"); console.log(getSourceHash(normalizeFeedUrl(process.argv[1])))' "$INPUT_FEED_URL")
+          fi
+          node scripts/prune-feed-items.js --source "$SOURCE_HASH"
 
       - name: Commit Source Metadata Changes
         if: ${{ inputs.dry_run != 'true' }}
         run: |
           git config --global user.name "Tim Jefferies"
           git config --global user.email "tim.jefferies@gmail.com"
-          git add data/sources/
+          git add data/sources/ data/source-aliases.json
           if git diff --staged --quiet; then
             echo "No metadata changes to commit"
           else
