@@ -5,7 +5,11 @@
   "scripts": {
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
-    "compare-decks": "node scripts/compare-decks.js"
+    "compare-decks": "node scripts/compare-decks.js",
+    "lint": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/143-user-tests run lint",
+    "typecheck": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/143-user-tests run typecheck",
+    "format": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/143-user-tests run format:check",
+    "test": "cd /home/vscode/git/not-the-news/.task-worktrees/143-user-tests/worker && PATH=\"$PWD/node_modules/.bin:$PATH\" timeout 300s vitest run test/feedIdentity.spec.ts test/feed_aliases.spec.ts --reporter=verbose"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
