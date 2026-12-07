@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { S3Client } = require('@aws-sdk/client-s3');
 const IngestorFactory = require('../lib/IngestorFactory');
+const { publishSourceAliases } = require('../lib/sourceAliases');
+const { migrateSourceFile } = require('../lib/sourceMetadata');
 
 const ACCOUNT_ID = process.env.R2_ACCOUNT_ID;
 const ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID;
@@ -89,14 +91,20 @@ async function main() {
 
             if (result.success) {
                 if (!result.skip) {
-                    updateSource(source, sourcePath, {
+                    const updates = {
                         etag: result.etag || "",
                         lastModified: result.lastModified || "",
                         failures: 0,
-                    });
+                    };
                     delete source.brokenSince;
                     delete source.lastError;
-                    fs.writeFileSync(sourcePath, JSON.stringify(source, null, 2));
+
+                    if (result.sourceHash && result.sourceHash !== sourceHash) {
+                        migrateSourceFile(sourcePath, result.canonicalUrl, updates);
+                        console.log(`  -> Metadata migrated ${sourceHash} -> ${result.sourceHash}`);
+                    } else {
+                        updateSource(source, sourcePath, updates);
+                    }
                 }
             } else {
                 console.error(`  !! Ingestion Error ${sourceHash}: ${result.error}`);
@@ -123,6 +131,9 @@ async function main() {
             await new Promise(resolve => setTimeout(resolve, REDDIT_REQUEST_DELAY_MS));
         }
     }
+
+    await publishSourceAliases(s3, { bucket: BUCKET_NAME });
+    console.log('Published and validated source alias map');
 }
 
 main().catch(e => { console.error(e); process.exit(1) });
