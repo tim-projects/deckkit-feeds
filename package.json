@@ -5,7 +5,11 @@
   "scripts": {
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
-    "compare-decks": "node scripts/compare-decks.js"
+    "compare-decks": "node scripts/compare-decks.js",
+    "lint": "cd /home/vscode/git/not-the-news/.task-worktrees/149-user-tests && npx oxlint worker/test/guidStateSyncUser.spec.ts",
+    "test": "cd /home/vscode/git/not-the-news/.task-worktrees/149-user-tests/worker && PATH=\"$PWD/node_modules/.bin:$PATH\" timeout 300s vitest run test/guidStateSyncUser.spec.ts test/guidStateDeltas.spec.ts --reporter=verbose",
+    "typecheck": "cd /home/vscode/git/not-the-news/.task-worktrees/149-user-tests/worker && npx tsc --noEmit",
+    "format": "cd /home/vscode/git/not-the-news/.task-worktrees/149-user-tests && npx prettier --check worker/test/guidStateSyncUser.spec.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
