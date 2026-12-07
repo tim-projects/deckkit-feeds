@@ -5,7 +5,11 @@
   "scripts": {
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
-    "compare-decks": "node scripts/compare-decks.js"
+    "compare-decks": "node scripts/compare-decks.js",
+    "lint": "cd /home/vscode/git/not-the-news/.task-worktrees/145-user-tests && oxlint tests/guid_state_migration_user.spec.js worker/test/guidStatePullMigration.spec.ts && git diff --check 6039e6675..HEAD -- tests/guid_state_migration_user.spec.js worker/test/guidStatePullMigration.spec.ts",
+    "typecheck": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/145-user-tests run typecheck",
+    "format": "cd /home/vscode/git/not-the-news/.task-worktrees/145-user-tests && prettier --check tests/guid_state_migration_user.spec.js worker/test/guidStatePullMigration.spec.ts && git diff --check 6039e6675..HEAD -- tests/guid_state_migration_user.spec.js worker/test/guidStatePullMigration.spec.ts",
+    "test": "cd /home/vscode/git/not-the-news/.task-worktrees/145-user-tests/worker && PATH=\"$PWD/node_modules/.bin:$PATH\" timeout 300s vitest run test/guidStatePullMigration.spec.ts --reporter=verbose --testTimeout=30000 && cd .. && (vite --mode dev --host 127.0.0.1 --port 5174 > /tmp/task-145-vite.log 2>&1 & vite_pid=$!; trap 'kill $vite_pid 2>/dev/null || true' EXIT; for i in $(seq 1 60); do curl -fsS http://127.0.0.1:5174/ >/dev/null 2>&1 && break; sleep 2; done; curl -fsS http://127.0.0.1:5174/ >/dev/null && APP_URL=http://127.0.0.1:5174 BACKEND_URL=http://127.0.0.1:8787 timeout 900s ./tests/scripts/run_single_test.sh tests/guid_state_migration_user.spec.js '.' --env dev)"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
