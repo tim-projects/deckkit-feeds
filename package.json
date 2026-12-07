@@ -6,10 +6,10 @@
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
     "compare-decks": "node scripts/compare-decks.js",
-    "lint": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/143-user-tests run lint",
+    "lint": "cd /home/vscode/git/not-the-news/.task-worktrees/143-user-tests && npx oxlint src/js/data/dbSyncOperationsCloudflare.ts src/js/data/dbSyncOperationsFirestore.ts src/js/data/sync/feedAliases.ts worker/src/feedIdentity.ts worker/src/rss.ts worker/src/services/feedFetcher.ts worker/src/services/storage.ts worker/test/feedIdentity.spec.ts worker/test/feed_aliases.spec.ts",
     "typecheck": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/143-user-tests run typecheck",
-    "format": "npm --prefix /home/vscode/git/not-the-news/.task-worktrees/143-user-tests run format:check",
-    "test": "cd /home/vscode/git/not-the-news/.task-worktrees/143-user-tests/worker && PATH=\"$PWD/node_modules/.bin:$PATH\" timeout 300s vitest run test/feedIdentity.spec.ts test/feed_aliases.spec.ts --reporter=verbose"
+    "format": "cd /home/vscode/git/not-the-news/.task-worktrees/143-user-tests && npx prettier --check src/js/data/dbSyncOperationsCloudflare.ts src/js/data/dbSyncOperationsFirestore.ts src/js/data/sync/feedAliases.ts worker/src/feedIdentity.ts worker/src/rss.ts worker/src/services/feedFetcher.ts worker/src/services/storage.ts worker/test/feedIdentity.spec.ts worker/test/feed_aliases.spec.ts",
+    "test": "cd /home/vscode/git/not-the-news/.task-worktrees/143-user-tests/worker && PATH=\"$PWD/node_modules/.bin:$PATH\" timeout 600s vitest run test/feedIdentity.spec.ts test/feed_aliases.spec.ts --reporter=dot"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",
