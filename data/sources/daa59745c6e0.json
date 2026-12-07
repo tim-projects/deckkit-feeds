@@ -3,6 +3,8 @@
   "h": "daa59745c6e0",
   "registeredAt": "2026-03-25T13:18:54.142Z",
   "etag": "",
-  "lastModified": "Fri, 04 Dec 2026 17:48:54 GMT",
-  "failures": 0
+  "lastModified": "Sun, 06 Dec 2026 16:04:41 GMT",
+  "failures": 1,
+  "lastError": "fetch failed",
+  "brokenSince": "2026-12-07T01:00:13.944Z"
 }

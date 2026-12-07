@@ -4,7 +4,7 @@
   "registeredAt": "2026-10-22T06:45:00.000Z",
   "etag": "",
   "lastModified": "",
-  "failures": 167,
+  "failures": 173,
   "lastError": "HTTP 0",
   "brokenSince": "2026-10-22T07:08:36.350Z",
   "lastReprocessedAt": "2026-10-22T07:37:30.952Z"
