@@ -2,10 +2,10 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL0RyZWFtcy90b3AucnNzP3Q9d2VlayZsaW1pdD01",
   "h": "ec32a03b7b3b",
   "registeredAt": "2026-03-25T13:18:54.146Z",
-  "failures": 458,
+  "failures": 459,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-08T22:39:59.202Z",
+  "lastFetchedAt": "2026-12-09T07:04:30.449Z",
   "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
   "brokenSince": "2026-08-31T17:31:47.241Z"
 }
