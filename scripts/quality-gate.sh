@@ -11,6 +11,9 @@ client_dir="$repo_root/node_modules/.cache/deckkit-feeds/not-the-news"
 client_url=https://github.com/tim-projects/not-the-news.git
 oxlint_version=1.82.0
 prettier_version=3.9.6
+emulator_host=${FIRESTORE_EMULATOR_HOST:-127.0.0.1:8080}
+emulator_project=${FIRESTORE_EMULATOR_PROJECT:-demo-deckkit}
+local_test_timeout=${QUALITY_GATE_LOCAL_TEST_TIMEOUT:-900s}
 
 prepare_client() {
     if [[ ! -d "$client_dir/.git" ]]; then
@@ -33,6 +36,28 @@ changed_js_files() {
     } | sort -u | while IFS= read -r file; do
         [[ -f "$repo_root/$file" ]] && printf '%s\n' "$repo_root/$file"
     done
+}
+
+emulator_is_usable() {
+    local host=${emulator_host%:*} port=${emulator_host##*:}
+    [[ "$host" != "$emulator_host" && "$port" =~ ^[0-9]+$ ]] || return 1
+
+    FIRESTORE_EMULATOR_HOST="$emulator_host" \
+        GCLOUD_PROJECT="$emulator_project" \
+        timeout --kill-after=2s 10s node - <<'NODE'
+const { initializeApp, deleteApp } = require("firebase-admin/app");
+const { getFirestore } = require("firebase-admin/firestore");
+
+(async () => {
+    const project = process.env.GCLOUD_PROJECT;
+    const app = initializeApp({ projectId: project }, `quality-gate-probe-${Date.now()}`);
+    try {
+        await getFirestore(app).collection("__quality_gate_probe__").get();
+    } finally {
+        await deleteApp(app);
+    }
+})().catch(() => process.exit(1));
+NODE
 }
 
 suite_js_files() {
@@ -91,7 +116,34 @@ run_local() {
             fi
             ;;
         test)
-            node --test --test-concurrency=1 test/*.test.js
+            local emulator_tests=(
+                test/guid-state-migration.test.js
+                test/guid-state-migration-user.test.js
+            )
+            local test_files=()
+            local file
+
+            if emulator_is_usable; then
+                printf 'Firestore emulator reachable at %s for project %s; running full test set.\n' \
+                    "$emulator_host" "$emulator_project"
+                mapfile -t test_files < <(printf '%s\n' test/*.test.js)
+            else
+                local emulator_test
+                for emulator_test in "${emulator_tests[@]}"; do
+                    printf 'SKIP %s: Firestore emulator is not usable at %s for project %s.\n' \
+                        "$emulator_test" "$emulator_host" "$emulator_project"
+                done
+                for file in test/*.test.js; do
+                    local skip=false
+                    for emulator_test in "${emulator_tests[@]}"; do
+                        [[ "$file" == "$emulator_test" ]] && skip=true
+                    done
+                    [[ "$skip" == false ]] && test_files+=("$file")
+                done
+            fi
+
+            timeout --kill-after=10s "$local_test_timeout" \
+                node --test --test-concurrency=1 "${test_files[@]}"
             ;;
         typecheck)
             find lib test -type f -name '*.js' -print0 \
