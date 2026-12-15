@@ -56,3 +56,11 @@ rss-to-json-infra.md
 
 # Investigation reports
 report.md
+
+/.tasks/
+
+/.tasks.backup/
+
+/.task-worktrees/
+
+/.pipeline-worktrees/
