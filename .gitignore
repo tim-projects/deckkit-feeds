@@ -60,3 +60,7 @@ report.md
 /.tasks/
 
 /.tasks.backup/
+
+/.task-worktrees/
+
+/.pipeline-worktrees/
