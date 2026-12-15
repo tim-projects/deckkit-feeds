@@ -4,7 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const { getSourceHash } = require('../lib/feedSource');
+const { getSourceHash } = require('../lib/sourceAliases');
 const { buildSourceAliases } = require('../lib/sourceAliases');
 const { migrateSourceFile } = require('../lib/sourceMetadata');
 
@@ -50,7 +50,7 @@ test('merges alias metadata when two requested URLs share a canonical source', (
         guidHostAliases: { 'example.com': 'example.com' },
     }));
 
-    const migrated = migrateSourceFile(sourcePath, requestedHash, canonicalUrl, {
+    const migrated = migrateSourceFile(sourcePath, canonicalUrl, {
         guidHostAliases: { 'feeds.example.com': 'example.com' },
     });
 
@@ -76,7 +76,7 @@ test('migrates source metadata to the canonical source file', () => {
         h: requestedHash,
     }));
 
-    const migrated = migrateSourceFile(sourcePath, requestedHash, canonicalUrl, {
+    const migrated = migrateSourceFile(sourcePath, canonicalUrl, {
         guidHostAliases: { 'feeds.example.com': 'example.com' },
     });
 

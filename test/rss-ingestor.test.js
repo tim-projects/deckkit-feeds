@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const RSSIngestor = require('../lib/ingestors/RSSIngestor');
-const { getSourceHash } = require('../lib/feedSource');
+const { getSourceHash } = require('../lib/sourceAliases');
 
 test('rejects HTML responses instead of parsing them as RSS', async () => {
     const originalFetch = global.fetch;
@@ -44,6 +44,9 @@ test('migrates an aliased feed to the canonical source shard and records GUID al
                 deletions.push(command.input.Key);
                 return {};
             }
+            if (command.constructor.name === 'GetObjectCommand') {
+                return { Body: { transformToString: async () => '[]' } };
+            }
             uploads.push(command.input.Key);
             return {};
         },
@@ -65,8 +68,9 @@ test('migrates an aliased feed to the canonical source shard and records GUID al
         assert.equal(result.canonicalUrl, canonicalUrl);
         assert.equal(result.sourceHash, getSourceHash(canonicalUrl));
         assert.equal(result.guidAliases['https://feeds.example.com/post/1'], 'https://example.com/post/1');
+        assert.deepEqual(result.guidHostAliases, { 'feeds.example.com': 'example.com' });
         assert.ok(uploads.includes(`feeds/${getSourceHash(canonicalUrl)}.json`));
-        assert.ok(deletions.includes(`feeds/${getSourceHash(requestedUrl)}.json`));
+        assert.deepEqual(deletions, []);
     } finally {
         global.fetch = originalFetch;
     }

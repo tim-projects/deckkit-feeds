@@ -3,7 +3,7 @@ const crypto = require('node:crypto');
 const test = require('node:test');
 
 const { canonicalizeFeedUrl, isRedditHostname, normalizeFeedHostname } = require('../lib/reddit');
-const { getSourceHash } = require('../lib/feedSource');
+const { getSourceHash } = require('../lib/sourceAliases');
 const IngestorFactory = require('../lib/IngestorFactory');
 const RedditIngestor = require('../lib/ingestors/RedditIngestor');
 

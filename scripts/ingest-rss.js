@@ -95,6 +95,8 @@ async function main() {
                         etag: result.etag || "",
                         lastModified: result.lastModified || "",
                         failures: 0,
+                        guidAliases: result.guidAliases,
+                        guidHostAliases: result.guidHostAliases,
                     };
                     delete source.brokenSince;
                     delete source.lastError;

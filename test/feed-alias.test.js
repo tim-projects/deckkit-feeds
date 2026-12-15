@@ -18,7 +18,7 @@ test('generates parent hostname candidates without reducing to a public suffix',
 
 test('matches feeds by title and item identities', () => {
     const original = { title: 'Example Feed', items: [{ guid: 'https://feeds.example.com/1' }, { guid: 'https://feeds.example.com/2' }, { guid: 'https://feeds.example.com/3' }] };
-    const candidate = { title: 'Example Feed', items: [{ guid: 'https://example.com/1' }, { guid: 'https://example.com/2' }, { guid: 'https://example.com/3' }] };
+    const candidate = { title: ' Example Feed ', items: [{ guid: 'https://example.com/1' }, { guid: 'https://example.com/2' }, { guid: 'https://example.com/3' }] };
 
     assert.equal(feedsMatch(original, candidate), true);
     assert.equal(feedsMatch(original, { ...candidate, title: 'Different Feed' }), false);
@@ -26,6 +26,15 @@ test('matches feeds by title and item identities', () => {
     assert.equal(feedsMatch(original, { ...candidate, items: [{ guid: 'https://example.com/1' }, { guid: 'https://example.com/2' }] }), false);
     assert.equal(feedsMatch(original, { ...candidate, items: [{ guid: 'https://example.com/1' }, { guid: 'https://example.com/2' }, { guid: 'https://example.com/3' }, { guid: 'https://example.com/4' }] }), true);
     assert.equal(feedsMatch(original, { ...candidate, items: [{ guid: 'https://example.com/x' }, { guid: 'https://example.com/y' }, { guid: 'https://example.com/z' }] }), false);
+});
+
+test('matches item identities by path and query while ignoring host', () => {
+    const original = { title: 'Example Feed', items: [{ guid: 'https://feeds.example.com/1?mode=a' }, { guid: 'https://feeds.example.com/2?mode=a' }, { guid: 'https://feeds.example.com/3?mode=a' }] };
+    const candidate = { title: 'Example Feed', items: [{ guid: 'https://example.com/1?mode=a' }, { guid: 'https://example.com/2?mode=a' }, { guid: 'https://example.com/3?mode=a' }] };
+    const differentQuery = { ...candidate, items: candidate.items.map(item => ({ guid: item.guid.replace('mode=a', 'mode=b') })) };
+
+    assert.equal(feedsMatch(original, candidate), true);
+    assert.equal(feedsMatch(original, differentQuery), false);
 });
 
 test('resolves a matching parent feed and records its canonical host', async () => {
