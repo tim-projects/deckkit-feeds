@@ -4,5 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.151Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0
+  "failures": 0,
+  "canonicalUrl": "https://news.google.com/rss?hl=en-GB&gl=GB&ceid=GB:en",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T15:48:39.723Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:38:53.513Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T07:39:44.664Z",
+  "canonicalUrl": "https://reddit.com/r/ufos/top.rss?t=month&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

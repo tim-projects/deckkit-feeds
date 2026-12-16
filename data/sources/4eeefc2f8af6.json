@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:09:20.404Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:59:43.374Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:01:05.360Z",
+  "canonicalUrl": "https://reddit.com/r/LSD/top.rss?t=month&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

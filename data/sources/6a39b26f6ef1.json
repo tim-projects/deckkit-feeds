@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:22:24.190Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T16:12:51.866Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:14:49.514Z",
+  "canonicalUrl": "https://reddit.com/r/AstralProjection/top.rss?t=week&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
