@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:10:25.693Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T16:00:49.320Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:02:12.954Z",
+  "canonicalUrl": "https://reddit.com/r/Panpsychism/top.rss?t=week&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

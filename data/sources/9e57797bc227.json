@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:50:42.094Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T16:41:21.987Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:43:57.490Z",
+  "canonicalUrl": "https://reddit.com/r/expatfire/top.rss?t=month&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
