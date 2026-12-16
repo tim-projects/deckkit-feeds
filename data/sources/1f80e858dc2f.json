@@ -6,5 +6,12 @@
   "etag": "",
   "lastModified": "",
   "lastError": "HTTP 503",
-  "brokenSince": "2026-12-16T07:28:03.248Z"
+  "brokenSince": "2026-12-16T07:28:03.248Z",
+  "canonicalUrl": "https://youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ",
+  "requestedUrls": [
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ"
+  ],
+  "guidHostAliases": {
+    "www.youtube.com": "youtube.com"
+  }
 }

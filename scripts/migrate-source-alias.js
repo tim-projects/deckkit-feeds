@@ -3,6 +3,12 @@ const path = require("path");
 const { S3Client } = require("@aws-sdk/client-s3");
 const IngestorFactory = require("../lib/IngestorFactory");
 const { migrateSourceAliases } = require("../lib/sourceAliasMigration");
+const {
+  buildSourceAliases,
+  getSourceHash,
+  validateSourceAliases,
+} = require("../lib/sourceAliases");
+const { migrateSourceFile } = require("../lib/sourceMetadata");
 
 const SOURCES_DIR = path.join(__dirname, "../data/sources");
 const BUCKET_NAME = process.env.R2_BUCKET || "deckkit-feeds";
@@ -13,10 +19,21 @@ function parseArgs() {
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--source") options.sourceHash = args[++i];
     if (args[i] === "--canonical-url") options.canonicalUrl = args[++i];
+    if (args[i] === "--local") options.local = true;
+    if (args[i] === "--guid-host-alias") {
+      const [oldHost, newHost] = (args[++i] || "").split("=");
+      if (!oldHost || !newHost) {
+        throw new Error("--guid-host-alias must use <old-host>=<new-host>");
+      }
+      options.guidHostAliases = {
+        ...options.guidHostAliases,
+        [oldHost]: newHost,
+      };
+    }
   }
   if (!options.sourceHash || !options.canonicalUrl) {
     throw new Error(
-      "Usage: node scripts/migrate-source-alias.js --source <hash> --canonical-url <url>",
+      "Usage: node scripts/migrate-source-alias.js --source <hash> --canonical-url <url> [--local] [--guid-host-alias <old-host>=<new-host>]",
     );
   }
   return options;
@@ -24,6 +41,30 @@ function parseArgs() {
 
 async function main() {
   const options = parseArgs();
+  const sourcePath = path.join(SOURCES_DIR, `${options.sourceHash}.json`);
+  const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
+
+  if (options.local) {
+    const canonicalHash = getSourceHash(options.canonicalUrl);
+    const migrated = migrateSourceFile(sourcePath, options.canonicalUrl, {
+      etag: source.etag || "",
+      lastModified: source.lastModified || "",
+      failures: 0,
+      guidHostAliases: options.guidHostAliases,
+    });
+    const aliases = buildSourceAliases(SOURCES_DIR);
+    validateSourceAliases(aliases);
+    fs.writeFileSync(
+      path.join(__dirname, "../data/source-aliases.json"),
+      `${JSON.stringify(aliases, null, 2)}\n`,
+    );
+    console.log(
+      `Migrated ${options.sourceHash} -> ${migrated.sourceHash} locally (canonical ${canonicalHash})`,
+    );
+    console.log("Generated and validated source alias map");
+    return;
+  }
+
   const accountId = process.env.R2_ACCOUNT_ID;
   const accessKeyId = process.env.R2_ACCESS_KEY_ID;
   const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
@@ -38,8 +79,6 @@ async function main() {
     endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
     credentials: { accessKeyId, secretAccessKey },
   });
-  const sourcePath = path.join(SOURCES_DIR, `${options.sourceHash}.json`);
-  const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
   const ingestor = IngestorFactory.getIngestor(
     options.canonicalUrl,
     s3,
@@ -58,6 +97,7 @@ async function main() {
           etag: source.etag || "",
           lastModified: source.lastModified || "",
           failures: 0,
+          guidHostAliases: options.guidHostAliases,
         },
       },
     ],
