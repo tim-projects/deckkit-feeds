@@ -4,6 +4,37 @@ const test = require("node:test");
 const RSSIngestor = require("../lib/ingestors/RSSIngestor");
 const { getSourceHash } = require("../lib/sourceAliases");
 
+test("ingestor fetches the persisted canonical URL", async () => {
+  const requestedUrl = "https://www.example.com/rss";
+  const canonicalUrl = "https://example.com/rss";
+  let fetchedUrl;
+  const ingestor = new RSSIngestor(
+    {
+      send: async (command) => {
+        if (command.constructor.name === "GetObjectCommand") {
+          return { Body: { transformToString: async () => "[]" } };
+        }
+        return {};
+      },
+    },
+    "bucket",
+  );
+  ingestor.fetch = async (url) => {
+    fetchedUrl = url;
+    return { modified: false };
+  };
+
+  const result = await ingestor.process(
+    { u: Buffer.from(requestedUrl).toString("base64"), canonicalUrl },
+    getSourceHash(requestedUrl),
+    requestedUrl,
+  );
+
+  assert.equal(fetchedUrl, canonicalUrl);
+  assert.equal(result.canonicalUrl, canonicalUrl);
+  assert.equal(result.sourceHash, getSourceHash(canonicalUrl));
+});
+
 test("ingestor uploads canonical data without deleting the legacy shard", async () => {
   const originalFetch = global.fetch;
   global.fetch = async () => ({
