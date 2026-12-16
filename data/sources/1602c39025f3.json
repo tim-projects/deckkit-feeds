@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T15:46:29.125Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:36:41.942Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T07:37:31.202Z",
+  "canonicalUrl": "https://reddit.com/r/veganfitness/top.rss?t=month&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

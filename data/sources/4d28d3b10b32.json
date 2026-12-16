@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:07:09.830Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:57:31.843Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T07:58:49.791Z",
+  "canonicalUrl": "https://reddit.com/r/Glitch_in_the_Matrix/top.rss?t=year&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
