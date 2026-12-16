@@ -2,7 +2,9 @@
   "u": "aHR0cHM6Ly93d3cueW91dHViZS5jb20vZmVlZHMvdmlkZW9zLnhtbD9jaGFubmVsX2lkPVVDNUl3TFFjYmpBbUdKNThqSC1nSHBhUQ==",
   "h": "1f80e858dc2f",
   "registeredAt": "2026-10-22T01:07:00.000Z",
-  "failures": 0,
+  "failures": 1,
   "etag": "",
-  "lastModified": ""
+  "lastModified": "",
+  "lastError": "HTTP 503",
+  "brokenSince": "2026-12-16T07:28:03.248Z"
 }

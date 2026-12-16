@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.147Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:26:45.272Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T16:17:15.032Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:19:17.461Z",
+  "canonicalUrl": "https://reddit.com/r/tasker/top.rss?t=year&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

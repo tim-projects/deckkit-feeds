@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.147Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T15:55:11.623Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:45:28.009Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T07:46:29.356Z",
+  "canonicalUrl": "https://reddit.com/r/selfhosted/top.rss?t=year&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
