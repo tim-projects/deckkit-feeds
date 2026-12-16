@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:58:19.104Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T16:49:02.273Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:51:47.601Z",
+  "canonicalUrl": "https://reddit.com/r/jung/top.rss?t=year&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

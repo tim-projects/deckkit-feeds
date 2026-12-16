@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T15:45:23.616Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:35:36.144Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T07:36:23.315Z",
+  "canonicalUrl": "https://reddit.com/r/Salvia/top.rss?t=week&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
