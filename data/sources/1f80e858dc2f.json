@@ -1,8 +1,16 @@
 {
-  "u": "aHR0cHM6Ly93d3cueW91dHViZS5jb20vZmVlZHMvdmlkZW9zLnhtbD9jaGFubmVsX2lkPVVDNUl3TFFjYmpBbUdKNThqSC1nSHBhUQ==",
+  "u": "aHR0cHM6Ly95b3V0dWJlLmNvbS9mZWVkcy92aWRlb3MueG1sP2NoYW5uZWxfaWQ9VUM1SXdMUWNiakFtR0o1OGpILWdIcGFR",
   "h": "1f80e858dc2f",
   "registeredAt": "2026-10-22T01:07:00.000Z",
   "failures": 0,
   "etag": "",
-  "lastModified": ""
+  "lastModified": "",
+  "guidHostAliases": {
+    "www.youtube.com": "youtube.com"
+  },
+  "canonicalUrl": "https://youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ",
+  "requestedUrls": [
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ"
+  ],
+  "guidAliases": {}
 }

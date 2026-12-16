@@ -7,6 +7,40 @@ const test = require("node:test");
 const { buildSourceAliases, getSourceHash } = require("../lib/sourceAliases");
 const { migrateSourceFile } = require("../lib/sourceMetadata");
 
+test("metadata migration keeps both URL identities when hashes match", () => {
+  const directory = fs.mkdtempSync(
+    path.join(os.tmpdir(), "deckkit-source-metadata-canonical-"),
+  );
+  try {
+    const requestedUrl = "https://www.example.com/rss";
+    const canonicalUrl = "https://example.com/rss";
+    const canonicalHash = getSourceHash(canonicalUrl);
+    const sourcePath = path.join(directory, `${canonicalHash}.json`);
+    fs.writeFileSync(
+      sourcePath,
+      JSON.stringify({
+        u: Buffer.from(requestedUrl).toString("base64"),
+        h: canonicalHash,
+      }),
+    );
+
+    const migrated = migrateSourceFile(sourcePath, canonicalUrl, {
+      guidHostAliases: { "www.example.com": "example.com" },
+    });
+
+    assert.equal(migrated.sourceHash, canonicalHash);
+    assert.equal(migrated.sourcePath, sourcePath);
+    assert.equal(migrated.source.canonicalUrl, canonicalUrl);
+    assert.deepEqual(migrated.source.requestedUrls, [requestedUrl]);
+    assert.equal(
+      migrated.source.guidHostAliases["www.example.com"],
+      "example.com",
+    );
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("metadata migration merges fan-in requested URLs under one canonical source", () => {
   const directory = fs.mkdtempSync(
     path.join(os.tmpdir(), "deckkit-source-metadata-"),

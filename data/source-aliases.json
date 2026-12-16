@@ -1,7 +1,11 @@
 {
   "version": 1,
   "aliases": {},
-  "canonicalUrls": {},
-  "guidHosts": {},
+  "canonicalUrls": {
+    "1f80e858dc2f": "https://youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ"
+  },
+  "guidHosts": {
+    "www.youtube.com": "youtube.com"
+  },
   "guidAliases": {}
 }
