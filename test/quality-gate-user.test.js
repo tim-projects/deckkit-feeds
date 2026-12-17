@@ -60,6 +60,37 @@ test(
       cwd: checkout,
     });
 
+    const clientCheckout = path.join(
+      checkout,
+      "node_modules/.cache/deckkit-feeds/not-the-news",
+    );
+    const cachedClient = path.join(
+      root,
+      "node_modules/.cache/deckkit-feeds/not-the-news",
+    );
+
+    if (fs.existsSync(path.join(cachedClient, ".git"))) {
+      run("git", ["clone", "--no-hardlinks", cachedClient, clientCheckout]);
+    } else {
+      const clientMirror = path.join(temporaryRoot, "not-the-news");
+      run("git", [
+        "clone",
+        "--filter=blob:none",
+        "--no-checkout",
+        "https://github.com/tim-projects/not-the-news.git",
+        clientMirror,
+      ]);
+      run("git", ["clone", "--no-hardlinks", clientMirror, clientCheckout]);
+    }
+
+    if (fs.existsSync(path.join(cachedClient, "worker/node_modules"))) {
+      fs.symlinkSync(
+        path.join(cachedClient, "worker/node_modules"),
+        path.join(clientCheckout, "worker/node_modules"),
+        "dir",
+      );
+    }
+
     const gateEnvironment = {
       ...process.env,
       QUALITY_GATE_USER_TEST_NESTED: "1",
