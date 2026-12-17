@@ -45,7 +45,7 @@ jobs:
         run: |
           git config --global user.name "Tim Jefferies"
           git config --global user.email "tim.jefferies@gmail.com"
-          git add data/sources/
+          git add data/
           if git diff --staged --quiet; then
             echo "No metadata changes to commit"
           else
