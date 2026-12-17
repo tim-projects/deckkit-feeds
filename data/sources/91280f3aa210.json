@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T16:35:27.789Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T16:26:01.318Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T08:28:13.549Z",
+  "canonicalUrl": "https://reddit.com/r/consciousness/top.rss?t=week&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

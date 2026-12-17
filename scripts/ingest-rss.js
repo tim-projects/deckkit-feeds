@@ -65,7 +65,8 @@ async function main() {
 
   for (const { file, sourcePath, source } of sourcesWithMeta) {
     const sourceHash = file.replace(".json", "");
-    const feedUrl = Buffer.from(source.u, "base64").toString("utf8");
+    const feedUrl =
+      source.canonicalUrl || Buffer.from(source.u, "base64").toString("utf8");
 
     if (!feedUrl || feedUrl.startsWith("#") || !/^https?:\/\//i.test(feedUrl)) {
       console.error(`  !! Skipping ${sourceHash}: Invalid URL "${feedUrl}"`);

@@ -4,5 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.142Z",
   "etag": "W/\"214224cefa99068727b5b7bb7a1da0d9\"",
   "lastModified": "Tue, 15 Dec 2026 13:55:00 GMT",
-  "failures": 0
+  "failures": 0,
+  "canonicalUrl": "https://iota-news.com/feed/",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

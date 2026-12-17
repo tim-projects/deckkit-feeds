@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.151Z",
   "etag": "",
   "lastModified": "",
-  "failures": 469,
-  "lastFetchedAt": "2026-12-15T15:37:46.629Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T15:27:56.026Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-16T07:28:26.030Z",
+  "canonicalUrl": "https://reddit.com/r/southeastasia/top.rss?t=year&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }

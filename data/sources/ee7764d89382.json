@@ -2,10 +2,11 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL2Nvb2xndWlkZXMvdG9wLnJzcz90PW1vbnRoJmxpbWl0PTU=",
   "h": "ee7764d89382",
   "registeredAt": "2026-03-25T13:18:54.149Z",
-  "failures": 469,
+  "failures": 0,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-15T17:42:56.870Z",
-  "lastError": "Invalid character in tag name\nLine: 70\nColumn: 2504\nChar: ;",
-  "brokenSince": "2026-08-31T17:33:58.712Z"
+  "lastFetchedAt": "2026-12-16T09:37:51.126Z",
+  "canonicalUrl": "https://reddit.com/r/coolguides/top.rss?t=month&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
