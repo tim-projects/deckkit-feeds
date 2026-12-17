@@ -6,6 +6,7 @@
     "generate-demo": "node scripts/generate-demo-deck.js",
     "ingest": "node scripts/ingest-rss.js",
     "compare-decks": "node scripts/compare-decks.js",
+    "migrate-guid-state": "node scripts/migrate-guid-state.js",
     "lint": "bash scripts/quality-gate.sh lint",
     "test": "bash scripts/quality-gate.sh test",
     "typecheck": "bash scripts/quality-gate.sh typecheck",
