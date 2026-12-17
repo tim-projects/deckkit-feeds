@@ -1,0 +1,32 @@
+name: Dry-run GUID State Migration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      DRY_RUN: "true"
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+      FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Dry-run GUID state migration
+        run: |
+          node -e 'console.log(`Migration version: ${require("./scripts/migrate-guid-state").MIGRATION_VERSION}`)'
+          node -e 'const crypto = require("node:crypto"); const aliases = require("./data/source-aliases.json"); console.log(`Aliases hash: ${crypto.createHash("sha256").update(JSON.stringify(aliases)).digest("hex")}`)'
+          DRY_RUN=true node scripts/migrate-guid-state.js
