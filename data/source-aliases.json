@@ -104,8 +104,6 @@
     "f5fb6f0ae4e7": "https://reddit.com/r/HighStrangeness/top.rss?t=week&limit=5",
     "f95f2f1cf416": "https://reddit.com/r/science/top.rss?t=week&limit=5"
   },
-  "guidHosts": {
-    "www.youtube.com": "youtube.com"
-  },
+  "guidHosts": {},
   "guidAliases": {}
 }
