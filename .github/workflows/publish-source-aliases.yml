@@ -26,3 +26,13 @@ jobs:
 
       - name: Publish and validate source alias map
         run: node scripts/publish-source-aliases.js
+
+      - name: Report validated source alias map
+        run: |
+          node - <<'NODE'
+          const aliases = require("./data/source-aliases.json");
+          console.log(
+            `Validated published source alias map: ${Object.keys(aliases.canonicalUrls).length} canonicalUrls, ` +
+              `${JSON.stringify(aliases.guidHosts)}, ${Object.keys(aliases.aliases).length} aliases`,
+          );
+          NODE
