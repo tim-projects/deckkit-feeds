@@ -4,8 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 475,
-  "lastFetchedAt": "2026-12-18T07:00:02.973Z",
+  "failures": 476,
+  "lastFetchedAt": "2026-12-18T13:45:24.524Z",
   "lastError": "HTTP 404",
   "brokenSince": "2026-08-31T16:04:06.547Z"
 }
