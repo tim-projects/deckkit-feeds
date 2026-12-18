@@ -4,8 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 476,
-  "lastFetchedAt": "2026-12-18T13:43:02.782Z",
-  "lastError": "Reddit fallback returned no posts",
-  "brokenSince": "2026-08-31T16:01:55.120Z"
+  "failures": 0,
+  "lastFetchedAt": "2026-12-18T18:39:24.004Z",
+  "canonicalUrl": "https://reddit.com/r/CaffeineFreeLife/top.rss?t=week&limit=5",
+  "guidAliases": {},
+  "guidHostAliases": {}
 }
