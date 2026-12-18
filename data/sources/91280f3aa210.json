@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-17T22:35:03.537Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-18T01:59:58.940Z",
   "canonicalUrl": "https://reddit.com/r/consciousness/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "The operation was aborted due to timeout",
+  "brokenSince": "2026-12-18T01:59:58.941Z"
 }
