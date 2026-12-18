@@ -211,18 +211,26 @@ test("the task-163 push sequence YAML block is untouched", () => {
   const commitStep = workflow.document.jobs.reprocess.steps.find(
     (step) => step.name === "Commit Source Metadata Changes",
   );
-  const baseline = YAML.parse(
-    execFileSync(
-      "git",
-      ["show", "c8ae0894d4^:.github/workflows/reprocess-feed.yml"],
-      { cwd: root, encoding: "utf8" },
-    ),
-  );
-  const baselineCommitStep = baseline.jobs.reprocess.steps.find(
-    (step) => step.name === "Commit Source Metadata Changes",
-  );
+  const expectedRun = [
+    'git config --global user.name "Tim Jefferies"',
+    'git config --global user.email "tim.jefferies@gmail.com"',
+    "git add data/",
+    "if git diff --staged --quiet; then",
+    '  echo "No metadata changes to commit"',
+    "else",
+    '  git commit -m "chore: reprocess feed [skip ci]"',
+    "  git fetch --no-tags origin main",
+    "  git rebase origin/main",
+    "  if ! git merge-base --is-ancestor origin/main HEAD; then",
+    '    echo "Refusing to push: origin/main is not an ancestor of HEAD" >&2',
+    "    exit 1",
+    "  fi",
+    "  git push origin HEAD:main",
+    "fi",
+    "",
+  ].join("\n");
 
-  assert.deepEqual(commitStep.run, baselineCommitStep.run);
+  assert.equal(commitStep.run, expectedRun);
 });
 
 test(
@@ -241,9 +249,11 @@ test(
     assert.equal(fs.existsSync(path.join(checkout, ".task-worktrees")), false);
     assert.equal(temporaryRoot.includes(".task-worktrees"), false);
 
-    run("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
-      cwd: checkout,
-    });
+    run(
+      "npm",
+      ["ci", "--ignore-scripts", "--no-audit", "--no-fund", "--prefer-offline"],
+      { cwd: checkout },
+    );
     const environment = {
       ...process.env,
       WORKFLOW_USER_TEST_NESTED: "1",
