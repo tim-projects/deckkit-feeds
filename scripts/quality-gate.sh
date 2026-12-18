@@ -167,7 +167,7 @@ run_delegated() {
                 timeout 600s vitest run \
                     test/guidStateSyncUser.spec.ts \
                     test/guidStateDeltas.spec.ts \
-                    --reporter=dot --pool=threads --maxWorkers=1)
+                    --reporter=dot --pool=forks --maxWorkers=1)
             ;;
         typecheck)
             (cd "$client_dir/worker" && npx --no-install tsc --noEmit)
