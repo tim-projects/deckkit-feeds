@@ -4,9 +4,11 @@
   "registeredAt": "2026-10-22T06:45:00.000Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
+  "failures": 1,
   "lastReprocessedAt": "2026-10-22T07:37:30.952Z",
   "canonicalUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmNCfuS0U_CG9kQHxE2Axig",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 503",
+  "brokenSince": "2026-12-19T05:58:14.391Z"
 }

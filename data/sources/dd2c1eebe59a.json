@@ -2,10 +2,10 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL29wZW5iYXphYXIvdG9wLnJzcz90PXllYXImbGltaXQ9NQ==",
   "h": "dd2c1eebe59a",
   "registeredAt": "2026-03-25T13:18:54.148Z",
-  "failures": 479,
+  "failures": 480,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-19T02:54:55.434Z",
+  "lastFetchedAt": "2026-12-19T07:55:31.020Z",
   "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-08-31T17:20:49.654Z"
 }
