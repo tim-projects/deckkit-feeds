@@ -2,7 +2,7 @@
   "u": "aHR0cHM6Ly93d3cueW91dHViZS5jb20vZmVlZHMvdmlkZW9zLnhtbD9jaGFubmVsX2lkPVVDNUl3TFFjYmpBbUdKNThqSC1nSHBhUQ==",
   "h": "1f80e858dc2f",
   "registeredAt": "2026-10-22T01:07:00.000Z",
-  "failures": 1,
+  "failures": 0,
   "etag": "",
   "lastModified": "",
   "canonicalUrl": "https://youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ",
@@ -10,7 +10,5 @@
     "https://www.youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ"
   ],
   "guidHostAliases": {},
-  "guidAliases": {},
-  "lastError": "HTTP 503",
-  "brokenSince": "2026-12-21T03:40:37.073Z"
+  "guidAliases": {}
 }
