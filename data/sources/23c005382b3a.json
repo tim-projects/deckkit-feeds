@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-18T13:20:59.336Z",
+  "failures": 8,
+  "lastFetchedAt": "2026-12-22T09:10:17.082Z",
   "canonicalUrl": "https://reddit.com/r/metaverse/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "Reddit fallback returned no posts",
+  "brokenSince": "2026-12-20T17:49:50.939Z"
 }
