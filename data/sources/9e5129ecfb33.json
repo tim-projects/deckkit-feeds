@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-21T21:31:08.637Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-22T03:27:48.321Z",
   "canonicalUrl": "https://reddit.com/r/inflation/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-22T03:27:48.321Z"
 }
