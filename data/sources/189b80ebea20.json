@@ -4,8 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 495,
-  "lastFetchedAt": "2026-12-22T09:06:56.732Z",
+  "failures": 503,
+  "lastFetchedAt": "2026-12-24T07:19:00.378Z",
   "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-08-31T15:37:47.729Z"
 }

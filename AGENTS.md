@@ -93,5 +93,6 @@ Concrete environments in this repo:
 
 ## Safety rules
 - Cleanup (`scripts/cleanup-source-aliases.js`) is dry-run by default; requires `--execute --confirm-rollout`; validates canonical manifest + items before deletion; idempotent. Never run without explicit authorization.
-- No production credentials are available in this shell (`FIREBASE_*` / `R2_*` unset). No live migration, deployment, or destructive cleanup may be performed here.
+- Production credentials ARE stored as GitHub secrets (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`) and are injected into the scheduled `rss-ingest.yml`, `demo-deck-gen.yml`, and `pull-reports.yml` workflows that run against `main` every 5 minutes. **Pushing to `main` triggers live production runs against R2 and Firestore.** Treat a push to `main` as a production deployment.
+- No production credentials are available in this shell (`FIREBASE_*` / `R2_*` unset). No live migration, deployment, or destructive cleanup may be performed from this shell.
 - Do not `git reset --hard`, `git checkout --`, `git clean -fd`, or `git push --force` without explicit instruction.
