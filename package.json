@@ -10,7 +10,8 @@
     "lint": "bash scripts/quality-gate.sh lint",
     "test": "bash scripts/quality-gate.sh test",
     "typecheck": "bash scripts/quality-gate.sh typecheck",
-    "format": "bash scripts/quality-gate.sh format"
+    "format": "bash scripts/quality-gate.sh format",
+    "test:user": "node test/quality-gate-user.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.500.0",

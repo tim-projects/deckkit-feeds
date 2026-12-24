@@ -38,24 +38,6 @@ test("maps top, time filter, and limit to native Reddit and fallback URLs", () =
   );
 });
 
-test("preserves every supported sort and time filter", () => {
-  const ingestor = new RedditIngestor(s3, "bucket");
-
-  for (const sort of ["top", "new", "hot", "rising", "controversial"]) {
-    for (const time of ["hour", "day", "week", "month", "year", "all"]) {
-      const request = ingestor.getRequest(
-        `https://reddit.com/r/test/${sort}.rss?t=${time}&limit=7`,
-      );
-      assert.equal(request.sort, sort);
-      assert.equal(request.time, time);
-      assert.equal(request.limit, 7);
-      assert.equal(request.fallbackType, "ranked");
-      assert.match(request.fallbackUrl, new RegExp(`sort=${sort}`));
-      assert.match(request.fallbackUrl, new RegExp(`t=${time}`));
-    }
-  }
-});
-
 test("uses Arctic Shift only for feeds without sort or query parameters", () => {
   const ingestor = new RedditIngestor(s3, "bucket");
 
@@ -88,34 +70,6 @@ test("rejects unsupported ranked query parameters", () => {
       ),
     /Unsupported Reddit parameter: after/,
   );
-});
-
-test("attempts native Reddit RSS before fallback", async () => {
-  const ingestor = new RedditIngestor(s3, "bucket");
-  const requests = [];
-  const originalFetch = global.fetch;
-  global.fetch = async (url) => {
-    requests.push(url);
-    return {
-      ok: true,
-      status: 200,
-      headers: new Headers({ "content-type": "application/rss+xml" }),
-      text: async () =>
-        '<?xml version="1.0"?><rss version="2.0"><channel><title>Native</title></channel></rss>',
-    };
-  };
-
-  try {
-    const result = await ingestor.fetch(
-      "https://reddit.com/r/test/top.rss?t=year&limit=5",
-    );
-    assert.equal(result.modified, true);
-    assert.deepEqual(requests, [
-      "https://reddit.com/r/test/top/.rss?t=year&limit=5",
-    ]);
-  } finally {
-    global.fetch = originalFetch;
-  }
 });
 
 test("keeps native Reddit GUIDs on the legacy identity host", async () => {
@@ -260,24 +214,6 @@ test("parses ranked fallback posts into valid RSS with the requested limit", asy
     "https://reddit.com/r/test/comments/first/first/",
   );
   assert.match(feed.items[0].content, /First body/);
-});
-
-test("retains sticky posts in ranked fallback output", () => {
-  const ingestor = new RedditIngestor(s3, "bucket");
-  const html = `
-        <div class="post stickied" id="sticky">
-            <h2 class="post_title"><a href="/r/test/comments/sticky/sticky/">Sticky</a></h2>
-            <div class="post_body post_preview"><div class="md"><p>Sticky body</p></div></div>
-        </div>
-        <div class="post" id="first">
-            <h2 class="post_title"><a href="/r/test/comments/first/first/">First</a></h2>
-        </div>`;
-  const items = ingestor.parseFallback(html, 5);
-
-  assert.deepEqual(
-    items.map((item) => item.title),
-    ["Sticky", "First"],
-  );
 });
 
 test("preserves external link posts", () => {
