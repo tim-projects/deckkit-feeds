@@ -163,11 +163,12 @@ run_delegated() {
             (cd "$client_dir" && npx --yes "oxlint@$oxlint_version" worker/test/guidStateSyncUser.spec.ts)
             ;;
         test)
-            (cd "$client_dir/worker" && PATH="$PWD/node_modules/.bin:$PATH" \
-                timeout 600s vitest run \
-                    test/guidStateSyncUser.spec.ts \
-                    test/guidStateDeltas.spec.ts \
-                    --reporter=dot --pool=threads --maxWorkers=1)
+            local spec
+            for spec in test/guidStateSyncUser.spec.ts test/guidStateDeltas.spec.ts; do
+                (cd "$client_dir/worker" && PATH="$PWD/node_modules/.bin:$PATH" \
+                    timeout 600s vitest run "$spec" \
+                        --reporter=dot --pool=forks --maxWorkers=1 --no-file-parallelism)
+            done
             ;;
         typecheck)
             (cd "$client_dir/worker" && npx --no-install tsc --noEmit)

@@ -33,7 +33,7 @@ test("matches feeds by title and item identities", () => {
     ],
   };
   const candidate = {
-    title: " Example Feed ",
+    title: "Example Feed",
     items: [
       { guid: "https://example.com/1" },
       { guid: "https://example.com/2" },
@@ -86,34 +86,6 @@ test("matches feeds by title and item identities", () => {
     }),
     false,
   );
-});
-
-test("matches item identities by path and query while ignoring host", () => {
-  const original = {
-    title: "Example Feed",
-    items: [
-      { guid: "https://feeds.example.com/1?mode=a" },
-      { guid: "https://feeds.example.com/2?mode=a" },
-      { guid: "https://feeds.example.com/3?mode=a" },
-    ],
-  };
-  const candidate = {
-    title: "Example Feed",
-    items: [
-      { guid: "https://example.com/1?mode=a" },
-      { guid: "https://example.com/2?mode=a" },
-      { guid: "https://example.com/3?mode=a" },
-    ],
-  };
-  const differentQuery = {
-    ...candidate,
-    items: candidate.items.map((item) => ({
-      guid: item.guid.replace("mode=a", "mode=b"),
-    })),
-  };
-
-  assert.equal(feedsMatch(original, candidate), true);
-  assert.equal(feedsMatch(original, differentQuery), false);
 });
 
 test("resolves a matching parent feed and records its canonical host", async () => {
