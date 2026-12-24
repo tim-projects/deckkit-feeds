@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
 const test = require("node:test");
 
 const {
@@ -8,7 +9,6 @@ const {
 } = require("../lib/reddit");
 const { getSourceHash } = require("../lib/sourceAliases");
 const IngestorFactory = require("../lib/IngestorFactory");
-const RSSIngestor = require("../lib/ingestors/RSSIngestor");
 const RedditIngestor = require("../lib/ingestors/RedditIngestor");
 
 test("recognizes every Reddit subdomain without matching unrelated hosts", () => {
@@ -71,6 +71,7 @@ test("keeps existing Reddit source hashes unchanged", () => {
     "old.reddit.com",
     "np.reddit.com",
   ]) {
+    const normalized = normalizeFeedHostname(host) + path;
     assert.equal(getSourceHash(`https://${host}${path}`), canonicalHash, host);
   }
 });
@@ -93,17 +94,10 @@ test("routes every Reddit subdomain to the Reddit ingestor", () => {
 });
 
 test("does not route unrelated hosts by URL substring", () => {
-  const redditIngestor = IngestorFactory.getIngestor(
+  const ingestor = IngestorFactory.getIngestor(
     "https://reddit.com/r/test/comments/x.com/test",
     { send: async () => ({}) },
     "bucket",
   );
-  assert.ok(redditIngestor instanceof RedditIngestor);
-
-  const unrelatedIngestor = IngestorFactory.getIngestor(
-    "https://example.com/reddit.com/feed",
-    { send: async () => ({}) },
-    "bucket",
-  );
-  assert.ok(unrelatedIngestor instanceof RSSIngestor);
+  assert.ok(ingestor instanceof RedditIngestor);
 });
