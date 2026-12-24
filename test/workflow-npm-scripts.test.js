@@ -34,3 +34,26 @@ test("workflow npm run references use declared package scripts", () => {
 
   assert.deepEqual(undeclaredScripts, []);
 });
+
+test("reprocess dry_run skips publish, migrate, and commit steps", () => {
+  const workflow = fs.readFileSync(
+    path.join(workflowDirectory, "reprocess-feed.yml"),
+    "utf8",
+  );
+
+  const dryRunSteps = [
+    "Publish Source Alias Map",
+    "Migrate Remote User State",
+    "Commit Source Metadata Changes",
+  ];
+
+  for (const step of dryRunSteps) {
+    const stepIndex = workflow.indexOf(`- name: ${step}`);
+    assert.ok(stepIndex >= 0, `missing workflow step: ${step}`);
+    const stepBlock = workflow.slice(stepIndex);
+    const ifLine = stepBlock.match(
+      /if:\s*\$\{\{\s*inputs\.dry_run\s*!=\s*'true'\s*\}\}/,
+    );
+    assert.ok(ifLine, `${step} step missing dry_run != 'true' guard`);
+  }
+});
