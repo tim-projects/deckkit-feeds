@@ -9,6 +9,8 @@
   "requestedUrls": [
     "https://www.youtube.com/feeds/videos.xml?channel_id=UC5IwLQcbjAmGJ58jH-gHpaQ"
   ],
-  "guidHostAliases": {},
+  "guidHostAliases": {
+    "www.youtube.com": "youtube.com"
+  },
   "guidAliases": {}
 }

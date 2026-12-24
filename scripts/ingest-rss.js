@@ -3,7 +3,7 @@ const path = require("path");
 const { S3Client } = require("@aws-sdk/client-s3");
 const IngestorFactory = require("../lib/IngestorFactory");
 const { publishSourceAliases } = require("../lib/sourceAliases");
-const { migrateSourceFile } = require("../lib/sourceMetadata");
+const { migrateSourceFile, updateSource } = require("../lib/sourceMetadata");
 const { canonicalizeFeedUrl } = require("../lib/reddit");
 
 const ACCOUNT_ID = process.env.R2_ACCOUNT_ID;
@@ -37,11 +37,6 @@ function isRedditUrl(url) {
   } catch {
     return false;
   }
-}
-
-function updateSource(source, sourcePath, updates) {
-  Object.assign(source, updates);
-  fs.writeFileSync(sourcePath, JSON.stringify(source, null, 2));
 }
 
 async function main() {
