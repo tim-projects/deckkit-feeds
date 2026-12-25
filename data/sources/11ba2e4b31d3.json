@@ -4,7 +4,7 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "\"67d200eb681f66a0482de26648b887e1\"",
   "lastModified": "Thu, 03 Dec 2026 14:52:39 GMT",
-  "failures": 1,
+  "failures": 2,
   "lastError": "HTTP 403",
   "brokenSince": "2026-12-20T17:35:53.902Z"
 }
