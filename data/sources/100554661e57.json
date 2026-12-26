@@ -4,10 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.142Z",
   "etag": "W/\"670b71b5745a2c14b10e563c597ad6ac\"",
   "lastModified": "Fri, 18 Dec 2026 14:06:00 GMT",
-  "failures": 1,
+  "failures": 0,
   "canonicalUrl": "https://iota-news.com/feed/",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "Expected RSS feed but received HTML (200)",
-  "brokenSince": "2026-12-25T19:57:07.862Z"
+  "guidHostAliases": {}
 }

@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-25T20:05:29.589Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-25T23:54:42.859Z",
   "canonicalUrl": "https://reddit.com/r/Salvia/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-25T23:54:42.859Z"
 }

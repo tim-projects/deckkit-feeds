@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-25T20:04:22.197Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-25T23:52:22.161Z",
   "canonicalUrl": "https://reddit.com/r/obsidianmd/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-25T23:52:22.162Z"
 }
