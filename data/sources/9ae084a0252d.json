@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-26T01:01:40.361Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-26T04:35:34.702Z",
   "canonicalUrl": "https://reddit.com/r/lifecoaching/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 404",
-  "brokenSince": "2026-12-26T01:01:40.361Z"
+  "guidHostAliases": {}
 }

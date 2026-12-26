@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-26T01:03:19.488Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-26T04:36:42.887Z",
   "canonicalUrl": "https://reddit.com/r/facebookads/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-26T01:03:19.488Z"
+  "guidHostAliases": {}
 }

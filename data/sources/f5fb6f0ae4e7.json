@@ -2,13 +2,11 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL0hpZ2hTdHJhbmdlbmVzcy90b3AucnNzP3Q9d2VlayZsaW1pdD01",
   "h": "f5fb6f0ae4e7",
   "registeredAt": "2026-03-25T13:18:54.146Z",
-  "failures": 1,
+  "failures": 0,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-26T02:06:55.566Z",
+  "lastFetchedAt": "2026-12-26T05:40:07.454Z",
   "canonicalUrl": "https://reddit.com/r/HighStrangeness/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-26T02:06:55.566Z"
+  "guidHostAliases": {}
 }
