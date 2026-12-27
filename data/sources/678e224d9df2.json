@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.147Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-27T04:01:57.349Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-27T11:35:56.181Z",
   "canonicalUrl": "https://reddit.com/r/selfdrivingcars/top.rss?t=year&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-27T11:35:56.182Z"
 }

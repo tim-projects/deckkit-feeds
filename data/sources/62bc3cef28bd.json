@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-27T03:59:41.403Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-27T11:32:21.044Z",
   "canonicalUrl": "https://reddit.com/r/shroomers/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "The operation was aborted due to timeout",
+  "brokenSince": "2026-12-27T11:32:21.045Z"
 }
