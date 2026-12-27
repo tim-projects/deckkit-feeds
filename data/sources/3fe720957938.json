@@ -4,8 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.151Z",
   "etag": "",
   "lastModified": "",
-  "failures": 517,
-  "lastFetchedAt": "2026-12-27T11:10:09.551Z",
-  "lastError": "The operation was aborted due to timeout",
+  "failures": 518,
+  "lastFetchedAt": "2026-12-27T17:35:04.144Z",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-08-31T15:54:14.270Z"
 }
