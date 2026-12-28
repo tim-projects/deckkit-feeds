@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.149Z",
   "etag": "",
   "lastModified": "",
-  "failures": 3,
-  "lastFetchedAt": "2026-12-28T09:10:39.718Z",
+  "failures": 4,
+  "lastFetchedAt": "2026-12-28T20:14:45.654Z",
   "canonicalUrl": "https://reddit.com/r/miband/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "The operation was aborted due to timeout",
   "brokenSince": "2026-12-27T21:59:07.046Z"
 }

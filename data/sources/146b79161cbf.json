@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-28T08:51:47.166Z",
+  "failures": 2,
+  "lastFetchedAt": "2026-12-28T19:46:58.350Z",
   "canonicalUrl": "https://reddit.com/r/obsidianmd/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 404",
+  "lastError": "The operation was aborted due to timeout",
   "brokenSince": "2026-12-28T08:51:47.167Z"
 }

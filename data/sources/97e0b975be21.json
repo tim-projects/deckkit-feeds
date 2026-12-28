@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-28T10:32:58.693Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T21:03:57.561Z",
   "canonicalUrl": "https://reddit.com/r/ufo/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-28T03:11:20.065Z"
+  "guidHostAliases": {}
 }

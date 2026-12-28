@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-28T10:28:14.196Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T21:01:44.021Z",
   "canonicalUrl": "https://reddit.com/r/dpdr/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-28T10:28:14.196Z"
+  "guidHostAliases": {}
 }

@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-28T10:53:05.456Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T21:14:00.764Z",
   "canonicalUrl": "https://reddit.com/r/Ayahuasca/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-28T03:29:15.355Z"
+  "guidHostAliases": {}
 }

@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.149Z",
   "etag": "",
   "lastModified": "",
-  "failures": 4,
-  "lastFetchedAt": "2026-12-28T09:16:55.498Z",
+  "failures": 5,
+  "lastFetchedAt": "2026-12-28T20:20:14.143Z",
   "canonicalUrl": "https://reddit.com/r/sales/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 404",
+  "lastError": "HTTP 502",
   "brokenSince": "2026-12-27T17:32:42.135Z"
 }

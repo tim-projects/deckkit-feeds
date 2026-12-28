@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 3,
-  "lastFetchedAt": "2026-12-28T09:37:49.023Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T20:32:26.055Z",
   "canonicalUrl": "https://reddit.com/r/CaffeineFreeLife/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
-  "brokenSince": "2026-12-27T22:23:48.417Z"
+  "guidHostAliases": {}
 }

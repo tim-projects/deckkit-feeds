@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-28T10:06:06.685Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T20:49:24.760Z",
   "canonicalUrl": "https://reddit.com/r/meditation/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
-  "brokenSince": "2026-12-28T02:49:26.630Z"
+  "guidHostAliases": {}
 }
