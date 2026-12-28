@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.151Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-27T17:39:38.163Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-27T22:17:46.751Z",
   "canonicalUrl": "https://reddit.com/r/paraguay/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 404",
+  "brokenSince": "2026-12-27T22:17:46.751Z"
 }

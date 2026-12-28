@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-27T17:33:57.910Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-27T22:07:20.600Z",
   "canonicalUrl": "https://reddit.com/r/PlasticSurgery/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-27T22:07:20.601Z"
 }

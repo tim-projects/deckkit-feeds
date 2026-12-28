@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-27T18:17:04.687Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-27T22:57:35.686Z",
   "canonicalUrl": "https://reddit.com/r/psychotherapyLeftists/top.rss?t=year&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-27T18:17:04.688Z"
+  "guidHostAliases": {}
 }

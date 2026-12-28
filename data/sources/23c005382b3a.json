@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 31,
-  "lastFetchedAt": "2026-12-27T17:18:05.829Z",
+  "failures": 32,
+  "lastFetchedAt": "2026-12-27T21:46:52.721Z",
   "canonicalUrl": "https://reddit.com/r/metaverse/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "Reddit fallback returned no posts",
+  "lastError": "The operation was aborted due to timeout",
   "brokenSince": "2026-12-20T17:49:50.939Z"
 }

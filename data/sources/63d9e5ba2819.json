@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-27T17:57:23.381Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-27T22:39:33.307Z",
   "canonicalUrl": "https://reddit.com/r/castaneda/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
-  "brokenSince": "2026-12-27T11:34:44.384Z"
+  "guidHostAliases": {}
 }
