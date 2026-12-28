@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-27T22:31:18.519Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T02:32:59.538Z",
   "canonicalUrl": "https://reddit.com/r/unclebens/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "fetch failed",
-  "brokenSince": "2026-12-27T22:31:18.520Z"
+  "guidHostAliases": {}
 }

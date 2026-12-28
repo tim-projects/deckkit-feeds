@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-27T22:29:35.802Z",
+  "failures": 2,
+  "lastFetchedAt": "2026-12-28T02:31:44.813Z",
   "canonicalUrl": "https://reddit.com/r/attachment_theory/top.rss?t=year&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "fetch failed",
+  "lastError": "The operation was aborted due to timeout",
   "brokenSince": "2026-12-27T22:29:35.802Z"
 }
