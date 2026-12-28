@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.151Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-28T03:31:44.673Z",
+  "failures": 2,
+  "lastFetchedAt": "2026-12-28T10:55:33.636Z",
   "canonicalUrl": "https://reddit.com/r/PrepperIntel/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "HTTP 404",
   "brokenSince": "2026-12-28T03:31:44.673Z"
 }

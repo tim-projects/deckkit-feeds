@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-28T04:23:05.579Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T11:29:12.891Z",
   "canonicalUrl": "https://reddit.com/r/google/top.rss?t=year&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
-  "brokenSince": "2026-12-28T04:23:05.580Z"
+  "guidHostAliases": {}
 }

@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 4,
-  "lastFetchedAt": "2026-12-28T02:27:37.533Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T09:38:57.959Z",
   "canonicalUrl": "https://reddit.com/r/Psychic/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 404",
-  "brokenSince": "2026-12-27T11:22:42.539Z"
+  "guidHostAliases": {}
 }

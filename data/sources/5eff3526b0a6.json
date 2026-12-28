@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.147Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-28T02:34:41.748Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-28T09:47:18.242Z",
   "canonicalUrl": "https://reddit.com/r/sysadmin/top.rss?t=year&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "HTTP 404",
   "brokenSince": "2026-12-27T22:33:59.919Z"
 }

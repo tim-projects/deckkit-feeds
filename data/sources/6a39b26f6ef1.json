@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-28T02:42:36.750Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-28T09:55:53.001Z",
   "canonicalUrl": "https://reddit.com/r/AstralProjection/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-28T02:42:36.753Z"
+  "guidHostAliases": {}
 }

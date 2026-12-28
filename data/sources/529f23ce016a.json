@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 50,
-  "lastFetchedAt": "2026-12-28T02:22:34.583Z",
+  "failures": 51,
+  "lastFetchedAt": "2026-12-28T09:35:36.176Z",
   "canonicalUrl": "https://reddit.com/r/Panpsychism/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "Reddit fallback returned no posts",
+  "lastError": "HTTP 502",
   "brokenSince": "2026-12-17T12:32:57.896Z"
 }

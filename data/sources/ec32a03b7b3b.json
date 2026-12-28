@@ -2,13 +2,11 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL0RyZWFtcy90b3AucnNzP3Q9d2VlayZsaW1pdD01",
   "h": "ec32a03b7b3b",
   "registeredAt": "2026-03-25T13:18:54.146Z",
-  "failures": 1,
+  "failures": 0,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-28T04:51:37.340Z",
+  "lastFetchedAt": "2026-12-28T11:47:01.372Z",
   "canonicalUrl": "https://reddit.com/r/Dreams/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 404",
-  "brokenSince": "2026-12-28T04:51:37.341Z"
+  "guidHostAliases": {}
 }
