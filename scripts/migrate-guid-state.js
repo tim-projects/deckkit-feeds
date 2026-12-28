@@ -340,6 +340,23 @@ async function main() {
               }),
           });
     const db = getFirestore(app);
+
+    if (process.env.DEBUG === "true") {
+        const maskedProjectId = projectId
+            ? projectId.replace(/(.{2}).*(.{2})$/, "$1***$2")
+            : "undefined";
+        console.log(
+            `DEBUG: projectId=${maskedProjectId} emulatorHost=${process.env.FIRESTORE_EMULATOR_HOST || "(unset)"}`,
+        );
+        try {
+            const collections = await db.listCollections();
+            const names = collections.map((c) => c.id);
+            console.log(`DEBUG: accessibleCollections=${JSON.stringify(names)}`);
+        } catch (error) {
+            console.log(`DEBUG: listCollections failed: ${error.message}`);
+        }
+    }
+
     const summary = await runMigration(db, {
         aliases: loadAliases(aliasesPath),
         dryRun,

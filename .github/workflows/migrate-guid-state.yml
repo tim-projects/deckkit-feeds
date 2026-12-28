@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DRY_RUN: "true"
+      DEBUG: "true"
       FIRESTORE_EMULATOR_HOST: ""
       FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
       FIREBASE_CLIENT_EMAIL: ${{ secrets.FIREBASE_CLIENT_EMAIL }}
