@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-29T05:44:11.414Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-29T13:28:59.750Z",
   "canonicalUrl": "https://reddit.com/r/google/top.rss?t=year&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-29T05:44:11.415Z"
+  "guidHostAliases": {}
 }

@@ -4,8 +4,8 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 523,
-  "lastFetchedAt": "2026-12-29T04:54:30.676Z",
-  "lastError": "The operation was aborted due to timeout",
+  "failures": 524,
+  "lastFetchedAt": "2026-12-29T12:41:09.473Z",
+  "lastError": "HTTP 502",
   "brokenSince": "2026-08-31T16:47:56.710Z"
 }

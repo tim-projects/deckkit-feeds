@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 5,
-  "lastFetchedAt": "2026-12-29T03:13:56.964Z",
+  "failures": 6,
+  "lastFetchedAt": "2026-12-29T10:51:33.779Z",
   "canonicalUrl": "https://reddit.com/r/PlasticSurgery/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
+  "lastError": "HTTP 502",
   "brokenSince": "2026-12-27T22:07:20.601Z"
 }

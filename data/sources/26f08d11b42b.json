@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-29T02:58:20.527Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-29T10:31:05.481Z",
   "canonicalUrl": "https://reddit.com/r/onions/top.rss?t=year&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 404",
+  "brokenSince": "2026-12-29T10:31:05.481Z"
 }
