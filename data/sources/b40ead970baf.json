@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-29T12:58:06.067Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-29T19:16:15.305Z",
   "canonicalUrl": "https://reddit.com/r/ADHD/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T05:10:22.403Z"
 }

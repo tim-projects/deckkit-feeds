@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.150Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-29T13:23:07.385Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-29T19:30:27.843Z",
   "canonicalUrl": "https://reddit.com/r/Anarchy101/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T05:36:49.712Z"
 }

@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.149Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-29T13:15:01.681Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-29T19:24:59.970Z",
   "canonicalUrl": "https://reddit.com/r/showerthoughts/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T05:26:12.944Z"
 }

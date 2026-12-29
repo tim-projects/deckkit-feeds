@@ -2,13 +2,13 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL1BzeWNoZWRTdWJzdGFuY2UvdG9wLnJzcz90PW1vbnRoJmxpbWl0PTU=",
   "h": "e62a0656d792",
   "registeredAt": "2026-03-25T13:18:54.144Z",
-  "failures": 2,
+  "failures": 3,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-29T13:56:03.390Z",
+  "lastFetchedAt": "2026-12-29T19:47:57.731Z",
   "canonicalUrl": "https://reddit.com/r/PsychedSubstance/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T06:12:39.436Z"
 }

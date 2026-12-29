@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-29T13:07:51.794Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-29T19:21:43.237Z",
   "canonicalUrl": "https://reddit.com/r/UFOs/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "Reddit fallback returned no posts",
+  "brokenSince": "2026-12-29T19:21:43.237Z"
 }

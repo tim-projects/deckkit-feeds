@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 5,
-  "lastFetchedAt": "2026-12-29T10:18:07.830Z",
+  "failures": 6,
+  "lastFetchedAt": "2026-12-29T17:56:25.709Z",
   "canonicalUrl": "https://reddit.com/r/veganfitness/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-28T01:37:56.279Z"
 }

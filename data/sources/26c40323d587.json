@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.147Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-29T10:28:39.971Z",
+  "failures": 2,
+  "lastFetchedAt": "2026-12-29T18:01:53.856Z",
   "canonicalUrl": "https://reddit.com/r/energy_work/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 404",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T10:28:39.971Z"
 }

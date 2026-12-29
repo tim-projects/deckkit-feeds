@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-29T12:25:11.641Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-29T18:59:51.006Z",
   "canonicalUrl": "https://reddit.com/r/inflation/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T04:41:16.314Z"
 }

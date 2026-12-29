@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 3,
-  "lastFetchedAt": "2026-12-29T10:33:33.400Z",
+  "failures": 4,
+  "lastFetchedAt": "2026-12-29T18:04:05.063Z",
   "canonicalUrl": "https://reddit.com/r/bitcoinmarkets/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-28T20:05:13.074Z"
 }

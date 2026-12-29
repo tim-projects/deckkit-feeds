@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-29T10:36:49.802Z",
+  "failures": 2,
+  "lastFetchedAt": "2026-12-29T18:06:16.222Z",
   "canonicalUrl": "https://reddit.com/r/freelance/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T10:36:49.802Z"
 }

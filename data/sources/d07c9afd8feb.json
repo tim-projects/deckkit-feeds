@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-29T13:27:52.743Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-29T19:32:39.102Z",
   "canonicalUrl": "https://reddit.com/r/workonline/top.rss?t=month&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "The operation was aborted due to timeout",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T05:41:44.371Z"
 }

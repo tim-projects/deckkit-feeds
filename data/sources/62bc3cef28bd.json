@@ -4,11 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.146Z",
   "etag": "",
   "lastModified": "",
-  "failures": 2,
-  "lastFetchedAt": "2026-12-29T11:25:52.363Z",
+  "failures": 3,
+  "lastFetchedAt": "2026-12-29T18:29:14.327Z",
   "canonicalUrl": "https://reddit.com/r/shroomers/top.rss?t=week&limit=5",
   "guidAliases": {},
   "guidHostAliases": {},
-  "lastError": "HTTP 502",
+  "lastError": "Reddit fallback returned no posts",
   "brokenSince": "2026-12-29T03:46:25.749Z"
 }
