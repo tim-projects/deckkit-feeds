@@ -2,11 +2,13 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL2NoaWxkZnJlZS90b3AucnNzP3Q9bW9udGgmbGltaXQ9NQ==",
   "h": "dbf1e63e3e60",
   "registeredAt": "2026-03-25T13:18:54.150Z",
-  "failures": 0,
+  "failures": 1,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-28T21:51:03.751Z",
+  "lastFetchedAt": "2026-12-29T05:52:47.852Z",
   "canonicalUrl": "https://reddit.com/r/childfree/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-29T05:52:47.852Z"
 }

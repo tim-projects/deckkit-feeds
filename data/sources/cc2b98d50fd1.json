@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.144Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-28T21:42:08.519Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-29T05:34:41.916Z",
   "canonicalUrl": "https://reddit.com/r/Thritis/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "The operation was aborted due to timeout",
+  "brokenSince": "2026-12-29T05:34:41.917Z"
 }

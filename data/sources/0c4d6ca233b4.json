@@ -4,11 +4,9 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 1,
-  "lastFetchedAt": "2026-12-28T19:39:44.554Z",
+  "failures": 0,
+  "lastFetchedAt": "2026-12-29T02:38:57.862Z",
   "canonicalUrl": "https://reddit.com/r/aliens/top.rss?t=week&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {},
-  "lastError": "HTTP 502",
-  "brokenSince": "2026-12-28T19:39:44.558Z"
+  "guidHostAliases": {}
 }

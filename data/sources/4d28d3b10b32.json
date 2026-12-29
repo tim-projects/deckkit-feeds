@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.145Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-28T20:27:58.056Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-29T03:21:47.404Z",
   "canonicalUrl": "https://reddit.com/r/Glitch_in_the_Matrix/top.rss?t=year&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-29T03:21:47.404Z"
 }

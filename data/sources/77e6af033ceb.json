@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.143Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-28T20:49:24.760Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-29T04:03:04.677Z",
   "canonicalUrl": "https://reddit.com/r/meditation/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-29T04:03:04.678Z"
 }

@@ -4,9 +4,11 @@
   "registeredAt": "2026-03-25T13:18:54.148Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
-  "lastFetchedAt": "2026-12-28T21:22:57.589Z",
+  "failures": 1,
+  "lastFetchedAt": "2026-12-29T05:00:15.336Z",
   "canonicalUrl": "https://reddit.com/r/growmybusiness/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "The operation was aborted due to timeout",
+  "brokenSince": "2026-12-29T05:00:15.337Z"
 }

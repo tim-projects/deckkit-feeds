@@ -2,11 +2,13 @@
   "u": "aHR0cHM6Ly9vbGQucmVkZGl0LmNvbS9yL2Nvb2xndWlkZXMvdG9wLnJzcz90PW1vbnRoJmxpbWl0PTU=",
   "h": "ee7764d89382",
   "registeredAt": "2026-03-25T13:18:54.149Z",
-  "failures": 0,
+  "failures": 1,
   "etag": "",
   "lastModified": "",
-  "lastFetchedAt": "2026-12-28T22:06:45.222Z",
+  "lastFetchedAt": "2026-12-29T06:22:29.083Z",
   "canonicalUrl": "https://reddit.com/r/coolguides/top.rss?t=month&limit=5",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 502",
+  "brokenSince": "2026-12-29T06:22:29.084Z"
 }
