@@ -4,8 +4,10 @@
   "registeredAt": "2026-03-25T13:18:54.142Z",
   "etag": "",
   "lastModified": "Thu, 31 Dec 2026 23:45:18 GMT",
-  "failures": 0,
+  "failures": 1,
   "canonicalUrl": "https://hnrss.org/best",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "fetch failed",
+  "brokenSince": "2027-01-01T15:47:56.887Z"
 }
