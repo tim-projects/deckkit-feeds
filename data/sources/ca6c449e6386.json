@@ -4,8 +4,10 @@
   "registeredAt": "2026-03-25T13:18:54.151Z",
   "etag": "",
   "lastModified": "",
-  "failures": 0,
+  "failures": 1,
   "canonicalUrl": "https://news.google.com/rss?hl=en-GB&gl=GB&ceid=GB:en",
   "guidAliases": {},
-  "guidHostAliases": {}
+  "guidHostAliases": {},
+  "lastError": "HTTP 503",
+  "brokenSince": "2027-01-02T09:20:21.373Z"
 }
